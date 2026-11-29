@@ -31,9 +31,9 @@
 .wsec__in { max-width: 1120px; margin: 0 auto; }
 .wsec h2 { color: var(--w-blue); font-weight: 900; font-size: clamp(1.8rem, 4.4vw, 2.8rem); margin: 0 0 24px; line-height: 1.2; }
 .wgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.wcard img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #fff; }
-.wcard__box { background: var(--w-blue); color: #fff; font-family: var(--hand); padding: 10px 12px; font-size: 1.08rem; line-height: 1.5; }
-.wcard__box b { display: block; font-size: 1.2rem; font-weight: 400; }
+.wkcard img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #fff; }
+.wkcard__box { background: var(--w-blue); color: #fff; font-family: var(--hand); padding: 10px 12px; font-size: 1.08rem; line-height: 1.5; }
+.wkcard__box b { display: block; font-size: 1.2rem; font-weight: 400; }
 
 /* 90분 */
 .w90 { background: #fff; }
@@ -195,3 +195,28 @@ a.wposter__img:hover { transform: translateY(-3px); }
 /* 사진 정리 중인 회차 */
 .rwait { margin: 0; }
 .rwait span { display: grid; place-items: center; aspect-ratio: 1 / 1; border: 2px dashed #bbb; border-radius: 4px; color: #888; font-size: 0.82rem; text-align: center; line-height: 1.4; background: #fff; }
+/* 안내판 안 예약 버튼 — 작게 */
+.wbtn--sm { padding: 0.6rem 1.1rem; font-size: 0.95rem; border-width: 2px; }
+/* 클래스 안내 — 정답 없는 90분 흐름 */
+.kit__flow { justify-content: center; margin-top: 1.6rem; }
+.kit__flow li { background: #fff; }
+
+/* 1차 워크숍 제목 + 엄마들이 한눈에 보는 시간표 */
+.wser { color: var(--w-blue); font-weight: 700; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1.05; margin: 10px 0 14px; letter-spacing: -0.02em; }
+.wser small { display: block; font-size: clamp(1rem, 2.4vw, 1.25rem); color: var(--w-red); font-weight: 900; letter-spacing: 0; margin-bottom: 8px; }
+.wser__lead { font-size: clamp(1.1rem, 2.6vw, 1.35rem); line-height: 1.7; margin: 0 0 26px; color: #2B2A26; }
+.wser__lead b { color: var(--w-red); }
+.wtime { list-style: none; padding: 0; margin: 16px 0 12px; display: grid; gap: 8px; }
+.wtime li { display: grid; grid-template-columns: 4.6rem 1fr auto; align-items: center; gap: 12px; background: #FFFCF4; border: 2px solid var(--w-blue); padding: 10px 14px; }
+.wtime b { background: var(--w-blue); color: #fff; text-align: center; padding: 4px 0; font-weight: 900; font-size: 1.05rem; }
+.wtime span { font-size: clamp(1.1rem, 2.6vw, 1.3rem); font-weight: 900; color: #2B2A26; }
+.wtime i { font-style: normal; font-size: 0.92rem; font-weight: 500; color: #5A5850; text-align: right; line-height: 1.5; }
+@media (max-width: 420px) { .wtime li { grid-template-columns: 4rem 1fr; } .wtime i { grid-column: 2; margin-top: -6px; text-align: left; } }
+
+/* 4주 카드 — 폰에서도 한 화면에 들어오게 작게 */
+.wkcard img { aspect-ratio: 4 / 3; }
+@media (max-width: 820px) {
+  .wgrid { gap: 10px; max-width: 520px; }
+  .wkcard__box { padding: 7px 9px; font-size: 0.88rem; line-height: 1.45; }
+  .wkcard__box b { font-size: 1rem; }
+}
