@@ -235,3 +235,10 @@ a.wposter__img:hover { transform: translateY(-3px); }
 .wkcard img { background: transparent; object-fit: contain; padding: 6px 4px 10px; filter: drop-shadow(0 8px 10px rgba(40, 40, 20, 0.16)); }
 .wkcard { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; }
 .wkcard img { object-position: center bottom; padding-bottom: 0; filter: drop-shadow(0 -2px 8px rgba(40, 40, 20, 0.12)); }
+
+/* 넓은 화면 첫 화면 — 오너먼트 아래로 「인조이풀」까지 한눈에 들어오게 무대 높이를 화면에 맞춘다 */
+@media (min-width: 881px) {
+  .hero--dec .hero__stage { min-height: calc(100svh - 240px); display: grid; align-items: center; }
+  .hero--dec .playground.orns { width: 100%; max-width: min(1440px, calc((100svh - 270px) * 3)); margin-top: 8px; margin-bottom: 8px; }
+  .hero--dec .hero__in { padding-top: 0.4rem; }
+}
