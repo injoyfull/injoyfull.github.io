@@ -858,3 +858,17 @@ body .meet__note, body .foot__copy { color: var(--ink-soft); }
 .top__link[href="/about/"]::before, .foot__links a[href="/about/"]::before { background: #1A59AA; }  /* 소개 — 오너먼트 파랑 */
 .top__link[href="/menu/"]::before,  .foot__links a[href="/menu/"]::before  { background: #FDD05F; }  /* 행복맛집 — 트리 노랑 */
 .top__link[href="/test/"]::before,  .foot__links a[href="/test/"]::before  { background: #F28B8B; }  /* 감각 스위치 — 선물 분홍 */
+
+/* 작은 경험이 쌓여요 — 선물 상자가 하나씩 쌓이고, 카드는 행복맛집 이야기로 */
+.jstep--gift { display: block; color: inherit; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.jstep--gift:hover, .jstep--gift:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(40, 36, 30, 0.12); }
+.jstep__gifts { display: flex; gap: 4px; margin-bottom: 0.9rem; }
+.jstep__gifts svg { width: 30px; height: 30px; }
+.jstep__gifts rect { fill: var(--g); }
+.jstep__gifts .r { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.jstep__go { display: inline-block; margin-top: 0.9rem; font-size: 0.88rem; font-weight: 700; color: var(--coral); }
+
+/* 문의 — 아이의 한마디 아래, 어른들의 한마디 */
+.meet__voices { list-style: none; padding: 0; margin: 2rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem 1rem; }
+.meet__voices li { background: var(--card); border-radius: 999px; padding: 0.7rem 1.3rem; font-size: clamp(1.02rem, 2.4vw, 1.2rem); line-height: 1.5; box-shadow: 0 3px 10px rgba(40, 36, 30, 0.08); }
+.meet__voices-by { margin: 0.8rem 0 0; font-size: 0.82rem; letter-spacing: 0.2em; color: var(--ink-soft); }

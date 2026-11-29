@@ -225,3 +225,13 @@ a.wposter__img:hover { transform: translateY(-3px); }
 .wtime b { font-weight: 700; }
 .wbtn { font-weight: 700; }
 @media (max-width: 420px) { .wtime i { justify-self: start; width: auto; } }
+
+/* 섹션 뒷배경 — 그려 넣은 곡선 대신 받은 원본 라임 곡선 이미지 */
+.wbg { background: #FEF5EA url(/winter/bg-tall.webp) center top / cover no-repeat; }
+.wbg__curves { display: none; }
+@media (min-width: 881px) { .wbg { background-image: url(/winter/bg-wide.webp); background-position: center; } }
+
+/* 4주 — 사진 배경을 걷어낸 오브제만 페이지 배경 위에 */
+.wkcard img { background: transparent; object-fit: contain; padding: 6px 4px 10px; filter: drop-shadow(0 8px 10px rgba(40, 40, 20, 0.16)); }
+.wkcard { display: flex; flex-direction: column; justify-content: flex-end; margin: 0; }
+.wkcard img { object-position: center bottom; padding-bottom: 0; filter: drop-shadow(0 -2px 8px rgba(40, 40, 20, 0.12)); }

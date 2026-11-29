@@ -22,13 +22,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/a2z-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/a2z-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="v6.css?v=105">
+  <link rel="stylesheet" href="v6.css?v=107">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#FAF5EA">
-<link rel="stylesheet" href="/winter.css?v=8">
+<link rel="stylesheet" href="/winter.css?v=11">
 </head>
 <body>
 
@@ -82,6 +82,15 @@
     })();
   </script>
 
+  <!-- 고객의 한 문장 -->
+  <section class="voice" id="voice">
+    <p class="eyebrow">참여자들의 후기</p>
+    <blockquote class="rv" id="voiceQ" title="눌러서 다음 말 보기">
+      <span id="voiceText">“어릴 적 엄청 아끼던, 나만의 다이어리 같은 곳이에요.”</span>
+      <cite id="voiceCite"></cite>
+    </blockquote>
+  </section>
+
   <!-- ② 인사 — 놀이터 다음, 바로 사람이 나온다 -->
   <section class="host" id="hanna">
     <div class="host__in">
@@ -107,13 +116,6 @@
     </div>
   </section>
 
-  <!-- 고객의 한 문장 -->
-  <section class="voice" id="voice">
-    <blockquote class="rv" id="voiceQ" title="눌러서 다음 말 보기">
-      <span id="voiceText">“어릴 적 엄청 아끼던, 나만의 다이어리 같은 곳이에요.”</span>
-      <cite id="voiceCite"></cite>
-    </blockquote>
-  </section>
 
   <!-- ③ 어디로 들어가나 — 프로그램 앞의 안내 단계 -->
   <section class="ways" id="now">
@@ -169,30 +171,33 @@
   <section class="journey">
     <div class="journey__in">
       <div class="journey__head rv">
-        <h2 class="title">한 아이의 세 계절</h2>
-        <p class="lead">변화가 한 겹씩 쌓이면, 성장이 눈에 보여요.</p>
+        <h2 class="title">작은 경험이 쌓여요</h2>
+        <p class="lead">90분 한 번에, 작은 경험 하나.<br>차곡차곡 쌓인 경험은 아이의 것이 돼요.</p>
       </div>
       <div class="journey__grid">
-        <article class="jstep rv">
-          <div class="jstep__layers" aria-hidden="true"><span style="background:var(--coral)"></span></div>
-          <i>봄</i>
-          <b>색연필 하나가 무거웠어요</b>
-          <p>틀리면 어쩌지 — 시작하기도 전에 평가받을 준비를 하던 손.</p>
-        </article>
-        <article class="jstep rv">
-          <div class="jstep__layers" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--butter)"></span></div>
-          <i>여름</i>
+        <a class="jstep jstep--gift rv" href="https://blog.naver.com/injoyfull/224417177688" rel="noopener" target="_blank">
+          <div class="jstep__gifts" aria-hidden="true"><svg viewBox="0 0 24 24" style="--g:var(--coral)"><rect x="3" y="9" width="18" height="12" rx="1.5"/><rect x="2" y="6" width="20" height="4" rx="1"/><path class="r" d="M12 6v15M12 6c-2-4-6-4-5-1 .6 1.5 3 1 5 1m0 0c2-4 6-4 5-1-.6 1.5-3 1-5 1"/></svg></div>
+          <i>용기의 맛</i>
+          <b>“꼭 부어야 하나요?”</b>
+          <p>해본 적 없는 걸, 한번 해보는 경험.</p>
+          <span class="jstep__go">이야기 읽기 →</span>
+        </a>
+        <a class="jstep jstep--gift rv" href="https://blog.naver.com/injoyfull/224384155311" rel="noopener" target="_blank">
+          <div class="jstep__gifts" aria-hidden="true"><svg viewBox="0 0 24 24" style="--g:var(--coral)"><rect x="3" y="9" width="18" height="12" rx="1.5"/><rect x="2" y="6" width="20" height="4" rx="1"/><path class="r" d="M12 6v15M12 6c-2-4-6-4-5-1 .6 1.5 3 1 5 1m0 0c2-4 6-4 5-1-.6 1.5-3 1-5 1"/></svg><svg viewBox="0 0 24 24" style="--g:var(--butter)"><rect x="3" y="9" width="18" height="12" rx="1.5"/><rect x="2" y="6" width="20" height="4" rx="1"/><path class="r" d="M12 6v15M12 6c-2-4-6-4-5-1 .6 1.5 3 1 5 1m0 0c2-4 6-4 5-1-.6 1.5-3 1-5 1"/></svg></div>
+          <i>자유의 맛</i>
+          <b>“마음대로 만들어도 돼요?”</b>
+          <p>무엇을 만들지, 내가 정해보는 경험.</p>
+          <span class="jstep__go">이야기 읽기 →</span>
+        </a>
+        <a class="jstep jstep--gift rv" href="https://blog.naver.com/injoyfull/224372500447" rel="noopener" target="_blank">
+          <div class="jstep__gifts" aria-hidden="true"><svg viewBox="0 0 24 24" style="--g:var(--coral)"><rect x="3" y="9" width="18" height="12" rx="1.5"/><rect x="2" y="6" width="20" height="4" rx="1"/><path class="r" d="M12 6v15M12 6c-2-4-6-4-5-1 .6 1.5 3 1 5 1m0 0c2-4 6-4 5-1-.6 1.5-3 1-5 1"/></svg><svg viewBox="0 0 24 24" style="--g:var(--butter)"><rect x="3" y="9" width="18" height="12" rx="1.5"/><rect x="2" y="6" width="20" height="4" rx="1"/><path class="r" d="M12 6v15M12 6c-2-4-6-4-5-1 .6 1.5 3 1 5 1m0 0c2-4 6-4 5-1-.6 1.5-3 1-5 1"/></svg><svg viewBox="0 0 24 24" style="--g:var(--teal)"><rect x="3" y="9" width="18" height="12" rx="1.5"/><rect x="2" y="6" width="20" height="4" rx="1"/><path class="r" d="M12 6v15M12 6c-2-4-6-4-5-1 .6 1.5 3 1 5 1m0 0c2-4 6-4 5-1-.6 1.5-3 1-5 1"/></svg></div>
+          <i>몰입의 맛</i>
           <b>“클레이 해도 돼요?”</b>
-          <p>스스로 고른 재료 앞에서, 멈춰 있던 손이 움직이기 시작했어요.</p>
-        </article>
-        <article class="jstep rv">
-          <div class="jstep__layers" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--butter)"></span><span style="background:var(--teal)"></span></div>
-          <i>지금</i>
-          <b>시간 가는 줄 모르고 그려요</b>
-          <p>그림 실력이 늘어서가 아니에요. 마음이 열린 거예요.</p>
-        </article>
+          <p>시간 가는 줄 모르고 빠져보는 경험.</p>
+          <span class="jstep__go">이야기 읽기 →</span>
+        </a>
       </div>
-      <p class="journey__more rv"><a class="btn btn--coral btn--sm" href="/menu/">전체 이야기 읽기 <i>→</i></a></p>
+      <p class="journey__more rv"><a class="btn btn--coral btn--sm" href="/menu/">행복맛집 이야기 더 보기 <i>→</i></a></p>
     </div>
   </section>
   <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path fill="#DDEAE4" d="M0,24 C130,42 260,6 420,18 C580,30 700,8 860,16 C1020,24 1150,40 1290,26 C1360,19 1410,24 1440,21 L1440,44 L0,44 Z"/></svg>
@@ -219,12 +224,12 @@
   <!-- ⑦ 문의 -->
   <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#F6DFD3" d="M0,24 C130,42 260,6 420,18 C580,30 700,8 860,16 C1020,24 1150,40 1290,26 C1360,19 1410,24 1440,21 L1440,44 L0,44 Z"/></svg>
   <section class="meet" id="meet">
-    <blockquote class="rv">“숨쉬러 와요.”<cite>여덟 살 참여자</cite></blockquote>
+    <blockquote class="rv">“숨쉬러 와요.”<cite>고학년 참여자</cite></blockquote>
     <p class="meet__cta rv">
       <a class="btn btn--kakao" href="https://pf.kakao.com/_VgyqG" rel="noopener" target="_blank">카카오로 문의하기 <i>→</i></a>
       <a class="btn btn--ink" href="https://map.naver.com/p/entry/place/1884601567?placePath=%2Fticket" rel="noopener" target="_blank">네이버로 예약하기 <i>→</i></a>
     </p>
-    <p class="meet__note rv">문 앞에서 망설여지면, 그냥 물어봐 주세요. 무엇을 만들지는 오시는 분이 정합니다.<br>무료 체험은 따로 없어요 — 첫 시간도 회차 비용이 있고, 한 번 해보고 이어갈지 정하시면 됩니다.</p>
+    <p class="meet__note rv">문 앞에서 망설여지면, 그냥 물어봐 주세요. 무엇을 만들지는 오시는 분이 정합니다.<br>무료 체험은 따로 없어요. 오고 싶은 날을 골라, 한 번씩 신청하시면 돼요.</p>
     <p class="meet__ways rv">
       <a class="quiet" href="https://www.instagram.com/in.joyfull" rel="noopener" target="_blank">인스타그램</a>
       <a class="quiet" href="mailto:in.joyfull.kr@gmail.com">이메일</a>
@@ -315,16 +320,17 @@
     (function () {
       var VOICES = [
         ['“어릴 적 엄청 아끼던, 나만의 다이어리 같은 곳이에요.”', ''],
-        ['“인조이풀은 숨쉬는 곳이에요.”', ''],
+        ['“숨쉬러 와요.”', '고학년 참여자'],
+        ['“인조이풀은 행복이죠.”', '성인 참여자'],
+        ['“어릴 적 도시락을 여는 것과 같아요.”', '성인 참여자'],
         ['“인조이풀 가는 날, 아침부터 신나해요.”', ''],
         ['“공간 자체로 아이와 엄마에게 쉼이고 힐링입니다.”', ''],
-        ['“종이를 바꾸면 되지!”', '그림을 망쳤다고 울던 아이가, 몇 달 뒤'],
+        ['“종이를 바꾸면 되지!”', '그림을 망쳤다고 울던 아이'],
         ['“할머니 댁에 가는 것 같아요.”', ''],
         ['“사랑방처럼 편안해요.”', ''],
         ['“오늘은 무엇을 만들지 설레해요.”', ''],
         ['“정답이 없는 일은 처음이에요.”', ''],
         ['“길을 가다가도 모든 것들이 재료가 되는 것이 신기해요.”', ''],
-        ['“생각을 표현하는 것이 성장했어요.”', ''],
         ['“매번 다른 내용들이 기대돼요.”', '']
       ];
       var q = document.getElementById('voiceQ'), t = document.getElementById('voiceText'), c = document.getElementById('voiceCite');
