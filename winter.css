@@ -40,7 +40,6 @@
 .w90 blockquote { margin: 0; font-family: var(--hand); font-size: clamp(1.2rem, 2.6vw, 1.6rem); line-height: 1.8; color: #2B2A26; }
 .wflow { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 22px 0 0; }
 .wflow li { border: 2px solid var(--w-blue); color: var(--w-blue); font-weight: 700; padding: 6px 14px; }
-.wflow li + li::before { content: "→ "; }
 
 /* 안내판 */
 .wboard { position: relative; background: #FFFCF4; border: 3px solid #222; box-shadow: 10px 10px 0 #222; padding: 56px clamp(18px, 4vw, 48px) 32px; max-width: 860px; }
@@ -220,3 +219,9 @@ a.wposter__img:hover { transform: translateY(-3px); }
   .wkcard__box { padding: 7px 9px; font-size: 0.88rem; line-height: 1.45; }
   .wkcard__box b { font-size: 1rem; }
 }
+
+/* 시간표 날짜 왼쪽 맞춤 · 요일 배지와 버튼 한 단계 얇게 */
+.wtime i { justify-self: end; width: 11.2em; text-align: left; }
+.wtime b { font-weight: 700; }
+.wbtn { font-weight: 700; }
+@media (max-width: 420px) { .wtime i { justify-self: start; width: auto; } }
