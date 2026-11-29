@@ -840,3 +840,21 @@ body .meet__note, body .foot__copy { color: var(--ink-soft); }
 /* 문이 둘일 때 — 키즈팝 · 창작클럽 */
 .ways__grid--two { grid-template-columns: repeat(2, 1fr); max-width: 52rem; margin-left: auto; margin-right: auto; }
 @media (max-width: 900px) { .ways__grid--two { grid-template-columns: 1fr; max-width: 30rem; } }
+
+/* ── 🎄 12월 [겨울.채우다] 시즌 색 — 크리스마스 오너먼트에서 뽑은 색 (시즌 끝나면 이 블록만 지우면 원래 색) ── */
+:root {
+  --coral: #E2483A;        /* 하트 오너먼트 빨강 */
+  --butter: #FDD05F;       /* 트리 노랑 */
+  --teal: #536D2B;         /* 리스 초록 */
+  --coral-soft: #FBDAD3;
+  --butter-soft: #FCEFC6;
+  --teal-soft: #E2EBD6;
+  --season-bg: #E2483A; --season-s1: #FDD05F; --season-s2: #536D2B; --season-s3: #1A59AA;
+}
+.foot__tag, .host__pre, .member-key a b, .lt__invite b { color: #C8302A; }   /* 가을 주황 글씨 → 크리스마스 빨강 */
+.btn--coral, .sticker--coral { background: #D93A2E; }
+.top__link[href="/fall/"]::before,  .foot__links a[href="/fall/"]::before  { background: #E2483A; }  /* 12월 프로그램 — 빨강 */
+.top__link[href="/club/"]::before,  .foot__links a[href="/club/"]::before  { background: #536D2B; }  /* 어른들 — 초록 */
+.top__link[href="/about/"]::before, .foot__links a[href="/about/"]::before { background: #1A59AA; }  /* 소개 — 오너먼트 파랑 */
+.top__link[href="/menu/"]::before,  .foot__links a[href="/menu/"]::before  { background: #FDD05F; }  /* 행복맛집 — 트리 노랑 */
+.top__link[href="/test/"]::before,  .foot__links a[href="/test/"]::before  { background: #F28B8B; }  /* 감각 스위치 — 선물 분홍 */

@@ -192,3 +192,6 @@ a.wposter__img:hover { transform: translateY(-3px); }
 .decbox .pop span { font-size: 0.78rem; }
 .decbox .pop span::after { width: 6px; margin-top: 2px; }
 .decbox .pop b { font-size: 0.82rem; white-space: nowrap; }
+/* 사진 정리 중인 회차 */
+.rwait { margin: 0; }
+.rwait span { display: grid; place-items: center; aspect-ratio: 1 / 1; border: 2px dashed #bbb; border-radius: 4px; color: #888; font-size: 0.82rem; text-align: center; line-height: 1.4; background: #fff; }
