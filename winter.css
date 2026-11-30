@@ -242,3 +242,18 @@ a.wposter__img:hover { transform: translateY(-3px); }
   .hero--dec .playground.orns { width: 100%; max-width: min(1440px, calc((100svh - 270px) * 3)); margin-top: 8px; margin-bottom: 8px; }
   .hero--dec .hero__in { padding-top: 0.4rem; }
 }
+
+/* 12월 프로그램 첫 화면 — 숨 쉴 간격, 제목이 가장 크게, 두 문 중 하나를 눌러 들어가기 */
+.wintro { padding-top: clamp(112px, 13vw, 168px); padding-bottom: clamp(56px, 8vw, 104px); }
+.wintro .wser { font-size: clamp(3.2rem, 10vw, 6.6rem); margin: 0 0 clamp(18px, 2.6vw, 30px); }
+.wintro .wser small { font-size: clamp(0.95rem, 1.8vw, 1.15rem); margin-bottom: clamp(12px, 1.8vw, 20px); letter-spacing: 0.01em; }
+.wintro .wser__lead { margin-bottom: clamp(36px, 5vw, 60px); }
+.wtime span { font-weight: 700; }
+.wdoor { position: relative; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.wdoor:hover, .wdoor:focus-within { transform: translateY(-4px); box-shadow: 6px 8px 0 rgba(47, 92, 176, 0.18); }
+.wdoor--club:hover, .wdoor--club:focus-within { box-shadow: 6px 8px 0 rgba(34, 34, 34, 0.16); }
+.wdoor__go::after { content: ""; position: absolute; inset: 0; }
+.wdoor .wbtn--red { position: relative; z-index: 1; }
+
+/* 90분의 다섯째 걸음 — 돌아보기 */
+.flow b:nth-of-type(5) { background: var(--butter-soft); }
