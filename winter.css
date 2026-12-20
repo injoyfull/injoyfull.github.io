@@ -257,3 +257,9 @@ a.wposter__img:hover { transform: translateY(-3px); }
 
 /* 90분의 다섯째 걸음 — 돌아보기 */
 .flow b:nth-of-type(5) { background: var(--butter-soft); }
+
+/* 2026-12-20 키즈팝 원데이 — 요일 칸이 '월 · 화 · 목'까지 들어가게, 작은 안내 두 줄 */
+.wtime li { grid-template-columns: minmax(4.6rem, max-content) 1fr auto; }
+.wtime b { padding: 4px 12px; white-space: nowrap; }
+.wnote { margin: 2px 0 14px; font-size: 0.92rem; line-height: 1.6; color: #5a5650; }
+@media (max-width: 420px) { .wtime li { grid-template-columns: max-content 1fr; } }
