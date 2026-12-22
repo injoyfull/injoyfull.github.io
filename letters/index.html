@@ -30,6 +30,7 @@
     .cls::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--c); }
     .cls--kids-thu { --c: #E9612B; --c-soft: #FBE3D6; }
     .cls--kids-tue { --c: #F2C94C; --c-soft: #FBF0C8; }
+    .cls--kids-mon { --c: #2BA37A; --c-soft: #D5F0E4; }
     .cls__av { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; background: var(--c-soft); display: grid; place-items: center; }
     .cls__av img { width: 40px; height: auto; display: block; }
     .cls__txt { flex: 1; }
@@ -264,7 +265,7 @@
       state.manifest = m;
       var wrap = $('classes');
       // 요일 순서로 보여준다 (화 → 수 → 목 → 금). manifest는 id 순이라 여기서 다시 정렬.
-      var DAY = { 'kids-tue': 1, 'kids-wed': 2, 'kids-thu': 3, 'kids-fri': 4 };
+      var DAY = { 'kids-mon': 0, 'kids-tue': 1, 'kids-wed': 2, 'kids-thu': 3, 'kids-fri': 4 };
       m.classes.slice().sort(function (a, b) { return (DAY[a.id] || 9) - (DAY[b.id] || 9); }).forEach(function (c) {
         var b = document.createElement('button');
         b.className = 'cls cls--' + c.id; b.type = 'button';
