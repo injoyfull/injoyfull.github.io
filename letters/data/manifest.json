@@ -1,6 +1,28 @@
 {
  "classes": [
   {
+   "id": "kids-mon",
+   "name": "키즈팝 월요반",
+   "season": "2026 F/W",
+   "kdf": {
+    "salt": "iOSUTR410cdTOHUjBwa9+A==",
+    "iter": 600000
+   },
+   "check": {
+    "iv": "R1K89Vo5jzxxx3Dx",
+    "ct": "BC98JMH3nmuIsRanDovva3fKdiO9PDyX1p4="
+   },
+   "letters": [
+    {
+     "id": "kids-mon-01",
+     "title": "엄마에게 건네는 작은 빛 유리병에 담은 선물",
+     "date": "2026.12.21",
+     "file": "kids-mon-01.json",
+     "photos": 8
+    }
+   ]
+  },
+  {
    "id": "kids-thu",
    "name": "키즈팝 목요반",
    "season": "2026 F/W",
