@@ -10,9 +10,10 @@
     '/menu/': '행복맛집', '/test/': '감각스위치', '/for-business/': '기업워크숍',
     '/notes/molip/': '글-몰입', '/notes/first-day/': '글-첫날', '/notes/why/': '글-왜',
     '/en/': 'EN 홈', '/en/programs/': 'EN 프로그램', '/en/club/': 'EN 창작클럽',
-    '/en/about/': 'EN 소개', '/en/hanna/': 'EN 한나', '/en/test/': 'EN 감각스위치'
+    '/en/about/': 'EN 소개', '/en/hanna/': 'EN 한나', '/en/test/': 'EN 감각스위치',
+    '/oneword/': '원워드'
   };
-  var SKIP = '#btnO, #btnX';   // 감각 스위치의 답은 기록하지 않는다
+  var SKIP = '#btnO, #btnX, #s1, #s2, #s3, #s4, #s5, #recs';   // 감각 스위치의 답, 원워드에서 고른 말·단어는 기록하지 않는다
 
   function clean(s, n) {
     s = (s || '').replace(/[→←↗✕›]/g, ' ').replace(/\s+/g, ' ').trim();

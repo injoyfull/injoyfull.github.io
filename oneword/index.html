@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 원워드 찾기 · in:JOYFULL</title>
+<meta name="claude:search" content="한 해를 돌아보고 다음 해를 함께 걸어갈 단어 하나를 찾는 단계별 자기성찰 도구. 돌아보기 질문, 지금 마음에 가까운 말과 장면 고르기, 내년의 방향을 적으면 답에 맞는 원워드를 추천하고, 영역별 동사 문장을 더해 저장할 수 있는 카드로 만들어 준다. 신년 목표, 올해의 단어, 원워드 워크시트와 비슷한 페이지.">
+<meta name="description" content="한 해를 돌아보고, 한 단어로 다시 시작하기. 20분 동안 나에게 묻고, 2027년의 원워드를 찾아보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 에이투지체(A2Z)가 설치된 기기에서는 A2Z로, 없으면 Noto Sans KR로 보입니다 */
+@font-face{font-family:'A2Zlocal';src:local('A2Z 4 Regular'),local('에이투지체-4Regular'),local('A2Z-4Regular');font-weight:400}
+@font-face{font-family:'A2Zlocal';src:local('A2Z 5 Medium'),local('에이투지체-5Medium'),local('A2Z-5Medium');font-weight:500}
+@font-face{font-family:'A2Zlocal';src:local('A2Z 6 SemiBold'),local('에이투지체-6SemiBold'),local('A2Z-6SemiBold');font-weight:600}
+:root{
+  --orange:#FC6018;--magenta:#CC00B4;--pink:#FC9CF0;--yellow:#FCD818;--green:#00B484;--violet:#2400CC;
+  --ink:#1f1d24;--sub:#66626f;--paper:#FBF7EF;--card:#ffffff;--line:#e9e2d4;--navy:#111E2C;
+  --font:'A2Zlocal','Noto Sans KR',-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color-scheme:light}
+body{font-family:var(--font);color:var(--ink);line-height:1.7;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.stripe{height:6px;display:flex;position:sticky;top:0;z-index:5}
+.stripe span{flex:1}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+main{max-width:640px;margin:0 auto;padding:36px 22px 120px}
+.screen{display:none;animation:fade .45s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{font-size:12.5px;font-weight:500;letter-spacing:.16em;color:var(--orange);margin-bottom:10px}
+h1{font-size:34px;font-weight:600;line-height:1.35;margin-bottom:18px}
+h2{font-size:25px;font-weight:600;line-height:1.4;margin-bottom:10px}
+.lead{color:var(--sub);font-size:16.5px;margin-bottom:26px}
+.note{background:var(--card);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--sub);margin:18px 0}
+.q{background:var(--card);border-radius:16px;padding:20px;margin-bottom:14px}
+.q label{display:block;font-weight:500;font-size:16.5px;margin-bottom:4px}
+.q .hint{font-size:13.5px;color:var(--sub);margin-bottom:10px}
+textarea,input[type=text]{width:100%;font-family:var(--font);font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fffdf9;outline:none;resize:vertical}
+textarea{min-height:84px}
+textarea:focus,input[type=text]:focus{border-color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--font);font-size:15px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--sub)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.sm{font-size:13.5px;padding:6px 12px}
+.count{font-size:13px;color:var(--sub);margin-top:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--paper) 30%);padding:26px 22px calc(18px + env(safe-area-inset-bottom))}
+.nav .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.btn{font-family:var(--font);font-size:16px;font-weight:500;border:none;border-radius:999px;padding:15px 22px;cursor:pointer;background:var(--navy);color:#fff;flex:1}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);flex:0 0 auto}
+.btn:disabled{opacity:.35;cursor:default}
+/* intro */
+.hero-word{font-size:15px;color:var(--sub);margin:26px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.steps div{background:var(--card);border-radius:12px;padding:12px 8px;text-align:center;font-size:13px;color:var(--sub)}
+.steps b{display:block;font-weight:600;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+/* recommend */
+.rec{background:var(--card);border-radius:18px;padding:20px 20px 18px;margin-bottom:12px;border:2px solid transparent;cursor:pointer;transition:border .15s;position:relative}
+.rec.on{border-color:var(--navy)}
+.rec .w{font-size:30px;font-weight:600;letter-spacing:.06em;line-height:1.1}
+.rec .ko{font-size:14px;color:var(--sub);margin:4px 0 8px}
+.rec .d{font-size:15.5px}
+.rec .why{font-size:13px;color:var(--green);margin-top:10px}
+.rec .pick{position:absolute;right:18px;top:20px;font-size:13px;color:var(--sub)}
+.rec.on .pick{color:var(--navy);font-weight:600}
+.more{font-family:var(--font);background:none;border:none;color:var(--sub);font-size:14.5px;text-decoration:underline;cursor:pointer;margin:6px 0 20px}
+/* verbs */
+.area{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px}
+.area .an{font-size:13px;font-weight:600;letter-spacing:.06em;margin-bottom:8px}
+.area .chips{margin-top:10px}
+.mini-l{font-size:13px;color:var(--sub);margin:12px 0 6px}
+.chip-lab{font-size:12.5px;color:var(--sub);align-self:center;margin-right:2px}
+.chip.alt{background:#f6f1e6}
+.opt{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.opt summary{font-size:13.5px;color:var(--sub);cursor:pointer;margin-bottom:8px}
+/* card */
+#cardImg{width:100%;border-radius:18px;box-shadow:0 10px 30px rgba(17,30,44,.12);display:block;margin:6px 0 18px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.actions button,.actions a{font-family:var(--font);font-size:15px;font-weight:500;text-align:center;text-decoration:none;border-radius:12px;padding:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.actions .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ws{background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px;margin:22px 0 8px}
+.ws h3{font-size:21px;font-weight:500;margin:4px 0 8px}
+.ws p{font-size:15px;color:#cfd3de;margin-bottom:16px}
+.ws-btn{display:block;text-align:center;background:var(--yellow);color:var(--navy);text-decoration:none;font-weight:500;border-radius:999px;padding:14px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+footer{text-align:center;font-size:13px;color:var(--sub);margin-top:36px}
+@media print{.nav,.stripe,.progress,.actions,.ws,.toast{display:none!important}.screen{display:none!important}#s6{display:block!important}}
+</style>
+</head>
+<body>
+<div class="stripe"><span style="background:var(--orange)"></span><span style="background:var(--magenta)"></span><span style="background:var(--pink)"></span><span style="background:var(--yellow)"></span><span style="background:var(--green)"></span><span style="background:var(--violet)"></span></div>
+<div class="progress"><i id="bar"></i></div>
+
+<main>
+<!-- 0 INTRO -->
+<section class="screen on" id="s0">
+  <div class="tag">ONE WORD · 나만의 원워드 찾기</div>
+  <h1>한 해를 돌아보고,<br>한 단어로 다시 시작하기</h1>
+  <p class="lead">올해 이룬 게 없는 것 같아 마음이 무거운가요? 다들 빠르게 달리는 것 같은데 나만 제자리에 있는 것 같은 마음. 그런데 버텨낸 것도 해낸 것입니다. 당신은 생각보다 충분히 잘해왔어요.</p>
+  <p class="lead" style="margin-top:-10px">여기서는 <b style="font-weight:500;color:var(--ink)">무엇을 했는지보다 어떤 사람으로 살았는지</b>를 먼저 묻습니다. 하는 일은 흔들려도, 내가 어떤 사람인지는 나를 붙잡아 주니까요. 목표를 하나 더 세우는 대신, 내년을 함께 걸어갈 단어 하나를 찾아봐요. 20분이면 충분합니다.</p>
+  <div class="steps">
+    <div><b>멈춤</b>돌아보기</div>
+    <div><b>감각</b>지금 내 마음</div>
+    <div><b>방향</b>듣고 싶은 말</div>
+    <div><b>존재</b>나의 원워드</div>
+  </div>
+  <div class="note">적은 내용은 이 기기에만 저장되고, 어디에도 전송되지 않아요. 중간에 닫아도 다시 열면 이어서 할 수 있어요.</div>
+</section>
+
+<!-- 1 PAUSE -->
+<section class="screen" id="s1">
+  <div class="tag">STEP 1 · 잠시멈춤</div>
+  <h2>2026년을 천천히 돌아봐요</h2>
+  <p class="lead">무엇을 이뤘는지가 아니라, 그 시간 속에서 내가 어떤 사람이었는지 떠올려 보세요. 짧게 적어도 괜찮아요.</p>
+  <div class="q"><label>2026년, 나는 어떤 사람으로 살아냈나요?</label><div class="hint">한 일이 아니라 그 시간 속의 내 모습. 힘들 때 내가 지켜낸 모습도 좋아요</div><textarea data-k="held" placeholder="예) 지쳐도 끝까지 아이들 곁을 지킨 사람"></textarea></div>
+  <div class="q"><label>올해 가장 '나다웠던' 순간은 언제였나요?</label><div class="hint">떠오르는 장면 하나. 그때 나는 어떤 모습이었나요?</div><textarea data-k="joy" placeholder="예) 아이와 웃으며 그림을 그리던 오후, 나는 편안하고 자유로웠다"></textarea></div>
+  <div class="q"><label>이제 내려놓고 싶은 나의 모습은요?</label><div class="hint">나를 힘들게 한 생각, 비교, 꼭 맞춰야 했던 역할…</div><textarea data-k="drop" placeholder="예) 늘 무언가를 증명해야 한다고 믿던 나"></textarea></div>
+  <div class="note">이룬 게 없다고 느껴져도, 당신은 이미 어떤 사람으로 한 해를 살아냈어요. 그걸 먼저 알아봐 주는 것이 시작입니다.</div>
+</section>
+
+<!-- 2 SENSE -->
+<section class="screen" id="s2">
+  <div class="tag">STEP 2 · 감각</div>
+  <h2>지금 내 마음은 어떤가요?</h2>
+  <p class="lead">생각하기 전에 먼저 끌리는 것을 고르세요. 정답은 없어요.</p>
+  <div class="q"><label>지금 내 마음에 가까운 말</label><div class="hint">최대 3개</div><div class="chips" id="moods"></div></div>
+  <div class="q"><label>마음이 가는 장면</label><div class="hint">눈을 감고 떠올렸을 때 머물고 싶은 곳, 최대 3개</div><div class="chips" id="scenes"></div></div>
+</section>
+
+<!-- 3 DIRECTION -->
+<section class="screen" id="s3">
+  <div class="tag">STEP 3 · 방향</div>
+  <h2>2027년의 나를 그려봐요</h2>
+  <p class="lead">계획이 아니라, 어떤 사람으로 존재하고 싶은지를 떠올려 보세요.</p>
+  <div class="q"><label>2027년 이맘때, 누군가 나에게 어떤 말을 해주면 좋겠나요?</label><textarea data-k="hear" placeholder="예) 너 참 단단해졌구나"></textarea></div>
+  <div class="q"><label>2027년, 나는 어떤 사람으로 존재하고 싶나요?</label><div class="hint">"나는 ___ 사람이다"로 적어보세요</div><textarea data-k="be" placeholder="예) 흔들려도 중심을 지키는 사람"></textarea></div>
+  <div class="q"><label>내가 어떤 사람으로 서고 싶은 삶의 자리</label><div class="hint">2~4개. 자리마다 '나는 어떤 사람인가'를 적게 돼요</div><div class="chips" id="areas"></div></div>
+</section>
+
+<!-- 4 RECOMMEND -->
+<section class="screen" id="s4">
+  <div class="tag">STEP 4 · 단어</div>
+  <h2>당신의 답에서 찾은 단어들</h2>
+  <p class="lead">답에 가까운 순서로 8개를 골랐어요. 소리 내어 불러보세요. "2027년, 나는 ○○의 해를 산다." 마음이 편안해지는 단어를 고르면 됩니다.</p>
+  <div id="recs"></div>
+  <button class="more" id="moreBtn">다른 단어 더 보기</button>
+  <div class="q"><label>마음에 이미 떠오른 단어가 있나요?</label><div class="hint">직접 적으면 그 단어로 이어가요 (영어·한글 모두 좋아요)</div><input type="text" id="ownWord" placeholder="예) BREATHE, 숨"></div>
+</section>
+
+<!-- 5 VERBS -->
+<section class="screen" id="s5">
+  <div class="tag">STEP 5 · 존재로 살아내기</div>
+  <h2><span id="wTitle"></span>의 사람으로 산다는 것</h2>
+  <p class="lead">무엇을 할지보다, 각 자리에서 어떤 사람으로 존재할지를 먼저 적어요. 하는 일은 그다음에 따라와도 충분해요. 예시를 눌러도 되고, 내 말로 써도 좋아요.</p>
+  <div id="verbAreas"></div>
+  <div class="q"><label>나의 한 문장 선언</label><div class="hint">카드 맨 아래에 들어가요. 짧을수록 오래 기억돼요 (20자 안팎 추천)</div>
+    <input type="text" id="decl"><div class="count" id="declCount"></div>
+    <div class="mini-l">내가 쓴 말을 짧게 다듬은 문장 — 길게 써도 괜찮아요, 아래에 줄여서 보여드려요</div><div class="chips" id="declSug"></div>
+    <div class="mini-l" style="margin-top:16px">영어 한 줄 (선택) — 카드에 한국어와 함께 나와요</div>
+    <input type="text" id="declEn" placeholder="예) God cares for me."><div class="chips" id="declEnSug" style="margin-top:8px"></div></div>
+</section>
+
+<!-- 6 CARD -->
+<section class="screen" id="s6">
+  <div class="tag">MY ONE WORD 2027</div>
+  <h2>나의 원워드 카드</h2>
+  <p class="lead" style="margin-bottom:14px">휴대폰 배경화면이나 책상 위에 두고 자주 꺼내 보세요.</p>
+  <img id="cardImg" alt="나의 원워드 카드">
+  <div class="actions">
+    <a class="primary" id="dl" download="my-oneword-2027.png">카드 이미지 저장</a>
+    <button class="primary" id="shareBtn" style="background:var(--orange);border-color:var(--orange)">공유하기</button>
+    <button id="copyBtn" style="grid-column:1/-1">글로 복사하기</button>
+  </div>
+  <textarea id="copyBox" readonly style="display:none;margin:-6px 0 18px"></textarea>
+  <p style="font-size:13.5px;color:var(--sub);margin:-6px 0 18px">휴대폰에서는 카드를 길게 눌러 사진으로 저장할 수 있어요.</p>
+  <div class="note"><b style="font-weight:500;color:var(--ink)">3월 · 6월 · 9월 · 12월</b>, 이 카드를 꺼내 물어보세요. "나는 이 단어의 사람으로 살고 있나?" 무엇을 했는지 세기보다, 그런 나였던 장면 하나를 떠올려 보는 것으로 충분해요.</div>
+  <div class="note" style="border-color:var(--orange)"><b style="font-weight:500;color:var(--ink)">가까운 사람에게 들려주세요.</b> 혼자 해도 좋지만, 단어를 찾은 이야기를 나누면 그 단어가 더 단단해져요. 공유하기를 누르면 내 카드와 함께, 받는 사람도 자기 단어를 찾아볼 수 있는 링크가 같이 가요.</div>
+  <div class="ws">
+    <div class="tag" style="color:var(--green)">IN:JOYFULL ONE WORD WORKSHOP</div>
+    <h3>혼자 찾은 단어를, 함께 더 깊게</h3>
+    <p>인조이풀 원워드 워크숍에서는 감각과 예술로 내 단어를 다시 만나요. 손으로 만들고, 함께 나누면서 한 해를 붙잡아 줄 단어가 더 단단해집니다.</p>
+    <a class="ws-btn" id="wsBtn" href="https://pf.kakao.com/_VgyqG" target="_blank" rel="noopener">워크숍 문의하기 · 카카오채널</a>
+  </div>
+  <button class="more" id="restart">처음부터 다시 하기</button>
+  <footer><a href="https://myinjoyfull.com/" target="_blank" rel="noopener" style="color:inherit">in:JOYFULL</a> · 감각을 깨우고 생각을 움직이는 창작 스튜디오</footer>
+</section>
+</main>
+
+<div class="nav"><div class="in">
+  <button class="btn ghost" id="prev">이전</button>
+  <button class="btn" id="next">시작하기</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<canvas id="cv" width="1080" height="1350" style="display:none"></canvas>
+
+<script>
+/* ---------- 데이터 ---------- */
+const MOODS=[
+ {t:'지쳤어요',n:['rest','care']},{t:'답답해요',n:['clarity','start','release']},{t:'조급해요',n:['patience','rest']},
+ {t:'흩어져 있어요',n:['focus','boundary']},{t:'뒤처진 것 같아요',n:['patience','gratitude','grow']},{t:'무뎌졌어요',n:['joy','create']},
+ {t:'불안해요',n:['roots','patience']},{t:'외로워요',n:['connect','care']},{t:'버거워요',n:['release','boundary','rest']},
+ {t:'다시 해보고 싶어요',n:['start','courage','grow']},{t:'설레요',n:['start','courage']},{t:'고마워요',n:['gratitude','joy']}
+];
+const SCENES=[
+ {t:'숲',n:['rest','roots']},{t:'바다',n:['release','patience']},{t:'뿌리',n:['roots','patience']},{t:'불씨',n:['courage','start']},
+ {t:'오솔길',n:['start','grow']},{t:'창문',n:['clarity','start']},{t:'씨앗',n:['grow','patience']},{t:'등불',n:['clarity','care']},
+ {t:'다리',n:['connect','courage']},{t:'정원',n:['care','grow']},{t:'바람',n:['release','start']},{t:'식탁',n:['connect','gratitude']},
+ {t:'운동화',n:['health','start']},{t:'붓과 물감',n:['create','joy']},{t:'나침반',n:['clarity','focus']},{t:'쉼표',n:['rest','release']},
+ {t:'놀이터',n:['joy','create']},{t:'산 정상',n:['courage','grow']}
+];
+const AREAS=[
+ {t:'나 자신',n:'care'},{t:'몸과 건강',n:'health'},{t:'가족',n:'care'},{t:'일 · 비즈니스',n:'focus'},{t:'관계',n:'connect'},
+ {t:'배움',n:'grow'},{t:'창작 · 취미',n:'create'},{t:'쉼',n:'rest'},{t:'돈 · 살림',n:'boundary'},{t:'공동체 · 나눔',n:'connect'}
+];
+const KEYS={
+ rest:['쉬','쉼','지치','지쳐','피곤','번아웃','잠','여유'],focus:['집중','정리','우선','흩어','산만','너무 많'],
+ courage:['용기','도전','두려','겁','시도','망설'],connect:['사람','관계','친구','외로','함께','소통'],
+ grow:['성장','배우','배움','공부','실력','발전'],joy:['기쁨','즐거','재미','행복','웃'],
+ roots:['불안','흔들','기본','루틴','안정'],clarity:['방향','모르겠','막막','답답','길을'],
+ start:['시작','새로','다시','리셋','처음'],release:['내려놓','놓아','비우','짐','미련','후회','비교'],
+ create:['만들','창작','표현','그림','글쓰','아이디어'],gratitude:['감사','고마','충분','덕분'],
+ health:['건강','몸','운동','아프','체력','걷'],patience:['조급','기다','천천','AI','ai','뒤처','속도','늦'],
+ care:['돌봄','돌보','아이','가족','엄마','나를'],boundary:['거절','경계','균형','욕심','휴대폰']
+};
+const NEED_KO={rest:'쉼',focus:'집중',courage:'용기',connect:'연결',grow:'성장',joy:'기쁨',roots:'뿌리',clarity:'방향',start:'시작',release:'내려놓음',create:'창작',gratitude:'감사',health:'몸',patience:'기다림',care:'돌봄',boundary:'지킴'};
+const WORDS=[
+ ['REST','쉼','멈춰도 괜찮다고 스스로에게 허락하는 해',['rest','care'],['쉬는 시간을 먼저 정한다','지친 나를 탓하지 않는다','하루 한 번 숨을 고른다']],
+ ['PAUSE','잠시멈춤','달리기 전에 멈춰서 방향을 보는 해',['rest','clarity'],['멈춰서 나에게 묻는다','서두르지 않는다','하루 10분을 비워둔다']],
+ ['BREATHE','숨','숨 쉴 틈을 일상 속에 만드는 해',['rest','release'],['깊게 숨 쉰다','일정 사이에 틈을 둔다','가볍게 걷는다']],
+ ['SLOW','천천히','속도보다 나의 리듬을 따르는 해',['patience','rest'],['내 속도로 걷는다','비교를 멈춘다','한 가지씩 한다']],
+ ['STILL','고요','소음 속에서 내 목소리를 듣는 해',['rest','clarity'],['조용한 시간을 지킨다','화면을 끄고 듣는다','마음을 글로 적는다']],
+ ['FOCUS','집중','흩어진 마음을 한 곳에 모으는 해',['focus','boundary'],['한 가지를 끝까지 한다','우선순위를 정한다','알림을 끈다']],
+ ['ONE','하나','여러 개보다 하나를 깊게 하는 해',['focus','release'],['하나만 고른다','하나에 마음을 쏟는다','하나씩 마친다']],
+ ['SIMPLE','단순함','덜어낼수록 선명해지는 해',['release','focus'],['덜어낸다','단순하게 정한다','꼭 필요한 것만 남긴다']],
+ ['ESSENTIAL','본질','꼭 남겨야 할 것을 알아보는 해',['focus','clarity'],['본질을 묻는다','아닌 것을 거절한다','핵심에 시간을 쓴다']],
+ ['CLEAR','선명함','흐릿했던 것을 또렷하게 보는 해',['clarity','focus'],['생각을 글로 적는다','기준을 세운다','분명하게 말한다']],
+ ['BRAVE','용기','두려워도 한 걸음 내딛는 해',['courage','start'],['두려움을 안고 시작한다','먼저 말을 건넨다','실패를 연습한다']],
+ ['BOLD','대담함','작게 숨기보다 크게 꿈꾸는 해',['courage','grow'],['크게 꿈꾼다','나를 드러낸다','먼저 제안한다']],
+ ['LEAP','도약','준비해온 만큼 뛰어오르는 해',['courage','start'],['미뤄둔 일에 뛰어든다','새 문을 두드린다','기회를 잡는다']],
+ ['RISE','일어섬','넘어진 자리에서 다시 일어나는 해',['courage','grow'],['다시 일어난다','툭 털고 이어간다','작게 다시 시작한다']],
+ ['SPARK','불씨','꺼진 줄 알았던 마음에 다시 불을 붙이는 해',['courage','joy','create'],['설레는 일을 찾는다','작은 시도를 한다','영감을 모은다']],
+ ['TOGETHER','함께','혼자 애쓰지 않고 같이 가는 해',['connect','care'],['도움을 청한다','함께할 사람을 찾는다','기꺼이 나눈다']],
+ ['BRIDGE','다리','사람과 사람을 잇는 해',['connect','courage'],['사람을 잇는다','먼저 연락한다','경험을 나눈다']],
+ ['WARM','따뜻함','온기를 건네고 받는 해',['connect','care'],['따뜻하게 말한다','안부를 묻는다','곁을 내어준다']],
+ ['TABLE','식탁','함께 먹고 이야기하는 시간을 지키는 해',['connect','gratitude'],['함께 밥을 먹는다','끝까지 이야기를 듣는다','사람을 초대한다']],
+ ['KIND','다정함','나에게도 남에게도 다정한 해',['care','connect'],['다정하게 대한다','나를 칭찬한다','작은 친절을 건넨다']],
+ ['GROW','자람','조금씩이라도 자라는 나를 믿는 해',['grow','patience'],['매일 조금씩 한다','배운 것을 기록한다','어제의 나와만 비교한다']],
+ ['SEED','씨앗','당장 보이지 않아도 심는 해',['grow','patience','start'],['씨앗을 심는다','물을 주며 기다린다','작게 시작한다']],
+ ['BLOOM','피어남','준비해온 것이 꽃피는 해',['grow','joy'],['나를 드러낸다','만든 것을 보여준다','결실을 나눈다']],
+ ['STRETCH','늘림','익숙한 자리에서 한 뼘 넓히는 해',['grow','courage'],['낯선 것에 도전한다','한 뼘 더 간다','새로운 사람을 만난다']],
+ ['LEARN','배움','배우는 기쁨을 다시 찾는 해',['grow','joy'],['새로 배운다','책을 읽는다','묻고 또 묻는다']],
+ ['JOY','기쁨','해야 할 일 속에서도 기쁨을 찾는 해',['joy','gratitude'],['기쁨을 찾는다','웃을 일을 만든다','좋아하는 것을 한다']],
+ ['PLAY','놀이','잘하려 하기보다 즐기는 해',['joy','create'],['즐겁게 시도한다','정답 없이 해본다','놀 시간을 만든다']],
+ ['DELIGHT','즐거움','작은 것에 크게 즐거워하는 해',['joy','gratitude'],['작은 것을 즐긴다','감탄한다','좋았던 순간을 기록한다']],
+ ['LIGHT','빛','어두운 날에도 빛을 보고 비추는 해',['joy','clarity','care'],['밝은 쪽을 바라본다','누군가의 빛이 되어준다','좋은 것을 먼저 본다']],
+ ['ROOT','뿌리','흔들려도 뽑히지 않을 뿌리를 내리는 해',['roots','patience'],['기본을 다진다','루틴을 지킨다','나의 이유를 붙든다']],
+ ['GROUND','땅','발을 딛고 지금 여기를 사는 해',['roots','health'],['지금 여기에 집중한다','매일 걷는다','현실적으로 계획한다']],
+ ['ANCHOR','닻','흔들리는 날 나를 붙잡아 줄 것을 찾는 해',['roots','boundary'],['나의 기준을 붙든다','흔들릴 때 돌아온다','원칙을 세운다']],
+ ['STEADY','꾸준함','크게보다 꾸준히 가는 해',['roots','patience','focus'],['매일 한다','멈춰도 다시 한다','습관을 만든다']],
+ ['HOME','집','돌아갈 곳을 따뜻하게 가꾸는 해',['roots','care','connect'],['집을 가꾼다','가족과 시간을 보낸다','머문다']],
+ ['SEE','바라봄','있는 그대로를 바라보는 해',['clarity','gratitude'],['있는 그대로 본다','관찰한다','다르게 본다']],
+ ['COMPASS','나침반','남의 지도보다 나의 방향을 찾는 해',['clarity','focus'],['방향을 정한다','나에게 묻는다','내 기준으로 고른다']],
+ ['WINDOW','창','새로운 풍경을 향해 마음을 여는 해',['clarity','start'],['바깥을 본다','새 관점을 들인다','마음을 환기한다']],
+ ['DIRECTION','방향','속도보다 방향을 먼저 묻는 해',['clarity','focus'],['방향을 점검한다','가지 않을 길을 정한다','목적을 적는다']],
+ ['BEGIN','시작','완벽하지 않아도 시작하는 해',['start','courage'],['일단 시작한다','작게 해본다','미루지 않는다']],
+ ['NEW','새로움','익숙함 밖의 새것을 맞이하는 해',['start','grow'],['새로 해본다','처음처럼 본다','바꿔본다']],
+ ['OPEN','열림','닫혀 있던 가능성에 마음을 여는 해',['start','connect','clarity'],['마음을 연다','받아들인다','묻고 듣는다']],
+ ['STEP','한 걸음','멀리보다 오늘의 한 걸음을 보는 해',['start','patience'],['오늘 한 걸음 간다','작게 나눈다','끝까지 걷는다']],
+ ['DAWN','새벽','어둠이 끝나고 다시 밝아오는 해',['start','roots'],['하루를 일찍 연다','다시 시작한다','희망을 본다']],
+ ['RELEASE','놓아줌','붙잡고 있던 것을 놓아주는 해',['release','rest'],['내려놓는다','지난 일을 흘려보낸다','용서한다']],
+ ['LIGHTEN','가볍게','어깨의 짐을 덜어내는 해',['release','joy'],['가볍게 시작한다','짐을 나눈다','웃어넘긴다']],
+ ['FREE','자유','남의 기준에서 자유로워지는 해',['release','courage'],['비교에서 벗어난다','내 방식대로 한다','나에게 허락한다']],
+ ['EMPTY','비움','비워야 새로 담을 수 있는 해',['release','focus'],['비운다','정리한다','덜 갖는다']],
+ ['CREATE','창작','소비보다 만들어내는 해',['create','grow'],['만든다','표현한다','기록한다']],
+ ['MAKE','손','손으로 직접 만들어보는 해',['create','joy'],['손으로 만든다','끝까지 완성해본다','만든 것을 나눈다']],
+ ['IMAGINE','상상','"될까?"보다 "만약에?"를 묻는 해',['create','start'],['상상한다','그려본다','엉뚱하게 묻는다']],
+ ['COLOR','색','회색 같은 일상에 나만의 색을 칠하는 해',['create','joy'],['나의 색을 찾는다','다르게 꾸며본다','표현한다']],
+ ['WONDER','경이','익숙한 것에서 다시 놀라는 해',['create','joy','gratitude'],['감탄한다','호기심을 따라간다','질문한다']],
+ ['GRATEFUL','감사','이미 가진 것을 세어보는 해',['gratitude','joy'],['감사를 적는다','고맙다고 말한다','있는 것을 먼저 본다']],
+ ['ENOUGH','충분함','이미 충분히 잘하고 있음을 아는 해',['gratitude','release','patience'],['충분하다고 말한다','비교를 내려놓는다','오늘의 나를 인정한다']],
+ ['HARVEST','수확','그동안 심은 것을 거두는 해',['gratitude','grow'],['결실을 거둔다','정리해 나눈다','해낸 것을 기록한다']],
+ ['MOVE','움직임','몸을 움직여 마음을 깨우는 해',['health','start'],['매일 움직인다','걷는다','몸을 쓴다']],
+ ['STRONG','튼튼함','몸과 마음의 근육을 기르는 해',['health','courage'],['근육을 기른다','잘 챙겨 먹는다','버틸 힘을 기른다']],
+ ['WELL','잘 지냄','잘 먹고 잘 자는 기본을 지키는 해',['health','care','rest'],['잘 잔다','잘 먹는다','몸의 신호를 듣는다']],
+ ['WAIT','기다림','조급함 대신 때를 기다리는 해',['patience','rest'],['기다린다','재촉하지 않는다','과정을 믿는다']],
+ ['RIPEN','익어감','서두르지 않고 깊게 익어가는 해',['patience','grow'],['시간을 들인다','깊어진다','묵혀둔다']],
+ ['TRUST','믿음','보이지 않는 과정을 믿는 해',['patience','roots','courage'],['과정을 믿는다','나를 믿는다','맡긴다']],
+ ['FLOW','흐름','억지로 밀기보다 흐름을 타는 해',['patience','release','joy'],['흐름을 탄다','유연하게 바꾼다','힘을 뺀다']],
+ ['DEEP','깊이','넓게보다 깊게 들어가는 해',['focus','patience'],['깊이 판다','오래 머문다','한 사람을 깊이 만난다']],
+ ['CARE','돌봄','남을 돌보듯 나도 돌보는 해',['care','rest'],['나를 돌본다','곁을 살핀다','안부를 묻는다']],
+ ['TEND','가꿈','매일 조금씩 손길을 주는 해',['care','grow','patience'],['가꾼다','매일 들여다본다','정성을 들인다']],
+ ['GENTLE','부드러움','다그치기보다 부드럽게 대하는 해',['care','release'],['부드럽게 말한다','나를 다그치지 않는다','기다려준다']],
+ ['CHOOSE','선택','모든 것을 하려 하기보다 고르는 해',['boundary','focus','clarity'],['고른다','거절한다','내 결정을 믿는다']],
+ ['PROTECT','지킴','소중한 것을 지키는 경계를 세우는 해',['boundary','care','roots'],['시간을 지킨다','아니라고 말한다','소중한 것을 먼저 둔다']],
+ ['BALANCE','균형','한쪽으로 기울지 않게 무게를 나누는 해',['boundary','rest','health'],['균형을 잡는다','일과 쉼을 나눈다','자주 점검한다']],
+ ['CALM','평온','흔들림 속에서도 마음이 잔잔한 해',['rest','roots'],['감정을 잠시 지켜본다','서두르기 전에 숨을 고른다','잔잔한 시간을 만든다']],
+ ['NEST','둥지','편히 쉴 자리를 스스로 만드는 해',['rest','care','roots'],['편한 공간을 만든다','나만의 자리를 가꾼다','쉬는 시간을 지킨다']],
+ ['QUIET','잠잠함','말보다 듣는 시간을 늘리는 해',['rest','clarity'],['말을 줄이고 듣는다','혼자만의 시간을 둔다','소음을 줄인다']],
+ ['PRESENT','지금','내일 걱정보다 오늘을 사는 해',['focus','gratitude','rest'],['지금에 집중한다','오늘 할 일만 본다','눈앞의 사람을 본다']],
+ ['CRAFT','솜씨','하나를 정성껏 다듬는 해',['focus','create','grow'],['정성껏 다듬는다','기술을 익힌다','완성도를 높인다']],
+ ['PRIORITY','우선순위','중요한 것을 먼저 두는 해',['focus','boundary'],['중요한 것부터 한다','일정을 먼저 지킨다','미룰 것을 정한다']],
+ ['FINISH','마침','시작한 것을 끝까지 마치는 해',['focus','courage'],['끝까지 마친다','작게 끝내본다','마감을 지킨다']],
+ ['DARE','감히','안 해본 일을 해보는 해',['courage','start'],['안 해본 일을 해본다','손을 든다','먼저 묻는다']],
+ ['VOICE','목소리','내 생각을 소리 내어 말하는 해',['courage','create'],['내 생각을 말한다','글로 나를 드러낸다','필요한 것을 부탁한다']],
+ ['FIRE','불꽃','다시 뜨겁게 몰입하는 해',['courage','joy'],['몰입한다','좋아하는 일에 불을 붙인다','열정을 나눈다']],
+ ['STAND','서다','흔들려도 내 자리에 서는 해',['courage','roots','boundary'],['내 자리를 지킨다','소신을 말한다','버틴다']],
+ ['SHARE','나눔','가진 것을 나누는 해',['connect','gratitude'],['배운 것을 나눈다','먼저 베푼다','경험을 이야기한다']],
+ ['LISTEN','경청','끝까지 들어주는 해',['connect','care'],['끝까지 듣는다','묻고 기다린다','판단을 미룬다']],
+ ['FRIEND','벗','좋은 친구가 되어주는 해',['connect','joy'],['안부를 묻는다','만날 약속을 잡는다','곁에 있어준다']],
+ ['WELCOME','환대','사람을 반갑게 맞이하는 해',['connect','care','start'],['반갑게 맞이한다','문을 열어둔다','새 사람을 초대한다']],
+ ['TEAM','동료','혼자보다 팀으로 일하는 해',['connect','focus'],['함께 일할 사람을 찾는다','역할을 나눈다','고맙다고 말한다']],
+ ['BUILD','쌓기','벽돌 한 장씩 쌓아가는 해',['grow','roots','focus'],['매일 하나씩 쌓는다','기록을 남긴다','기초를 다진다']],
+ ['RENEW','새롭게','낡은 것을 새롭게 하는 해',['start','release','grow'],['다시 정비한다','낡은 습관을 바꾼다','새 마음으로 시작한다']],
+ ['CURIOUS','호기심','궁금한 것을 따라가는 해',['grow','create','joy'],['궁금한 것을 묻는다','새것을 찾아본다','배우러 간다']],
+ ['EXPLORE','탐험','새로운 곳을 탐험하는 해',['grow','start','courage'],['낯선 곳에 가본다','새 분야를 탐색한다','나의 지도를 넓힌다']],
+ ['SMILE','미소','자주 웃는 해',['joy','connect'],['먼저 웃는다','웃긴 일을 나눈다','표정을 부드럽게 한다']],
+ ['SING','노래','삶을 흥얼거리듯 가볍게 사는 해',['joy','create'],['흥얼거린다','즐거운 걸 찾는다','소리 내어 기뻐한다']],
+ ['SUN','햇살','밖으로 나가 햇살을 쬐는 해',['joy','health'],['밖으로 나간다','햇살을 쬔다','밝게 인사한다']],
+ ['CELEBRATE','축하','작은 성취도 축하하는 해',['joy','gratitude'],['작은 성취를 축하한다','함께 기뻐한다','나에게 선물한다']],
+ ['FOUNDATION','기초','흔들리지 않을 기초를 세우는 해',['roots','focus'],['기초를 다진다','나만의 시스템을 만든다','기본기를 익힌다']],
+ ['RHYTHM','리듬','나에게 맞는 하루 리듬을 찾는 해',['roots','health','rest'],['리듬을 만든다','같은 시간에 시작한다','하루에 쉼표를 넣는다']],
+ ['HABIT','습관','작은 습관이 나를 만드는 해',['roots','grow'],['작은 습관을 만든다','매일 체크한다','하나씩 늘린다']],
+ ['VISION','비전','멀리 보며 그림을 그리는 해',['clarity','courage'],['큰 그림을 그린다','꿈을 적는다','멀리 본다']],
+ ['PURPOSE','목적','왜 하는지를 다시 묻는 해',['clarity','roots'],['이유를 묻는다','목적에 맞춰 고른다','나의 이유를 붙든다']],
+ ['WISDOM','지혜','아는 것보다 깨닫는 해',['clarity','patience','grow'],['한 번 더 생각한다','조언을 구한다','배운 것을 돌아본다']],
+ ['ASK','질문','답보다 좋은 질문을 품는 해',['clarity','grow'],['좋은 질문을 한다','나에게 묻는다','모르면 묻는다']],
+ ['RESET','리셋','처음으로 돌아가 다시 맞추는 해',['start','release','clarity'],['처음으로 돌아간다','다시 설정한다','가볍게 출발한다']],
+ ['FRESH','산뜻함','새 공기를 들이듯 산뜻한 해',['start','health','joy'],['환기한다','새 노트를 연다','산뜻하게 시작한다']],
+ ['DOOR','문','새로운 문을 여는 해',['start','courage'],['새 문을 두드린다','기회를 열어둔다','들어가 본다']],
+ ['YES','예','망설이던 일에 "예"라고 답하는 해',['start','courage','joy'],['초대에 응한다','해보겠다고 말한다','나에게 허락한다']],
+ ['FORGIVE','용서','나와 남을 용서하는 해',['release','care'],['나를 용서한다','지난 일을 놓는다','다시 화해한다']],
+ ['TIDY','정돈','주변을 정돈하며 마음도 정리하는 해',['release','focus'],['공간을 정돈한다','물건을 줄인다','일정을 정리한다']],
+ ['ACCEPT','받아들임','있는 그대로를 받아들이는 해',['release','patience','gratitude'],['있는 그대로 받아들인다','바꿀 수 없는 걸 놓는다','오늘의 나를 인정한다']],
+ ['DESIGN','디자인','내 삶을 내가 디자인하는 해',['create','clarity'],['하루를 디자인한다','나만의 방식을 만든다','다르게 배치해본다']],
+ ['STORY','이야기','나의 이야기를 쓰는 해',['create','clarity','connect'],['기록한다','내 이야기를 들려준다','글을 쓴다']],
+ ['DREAM','꿈','다시 꿈꾸기를 시작하는 해',['create','courage','start'],['꿈을 적는다','꿈을 말한다','작게 실행한다']],
+ ['ART','예술','일상을 예술처럼 사는 해',['create','joy'],['매일 무언가 만든다','아름다움을 찾는다','표현한다']],
+ ['GIFT','선물','오늘을 선물로 받는 해',['gratitude','joy'],['선물처럼 여긴다','작은 선물을 건넨다','감사를 표현한다']],
+ ['ABUNDANT','풍성함','있는 것을 넉넉하게 누리는 해',['gratitude','grow'],['풍성하게 나눈다','있는 것을 누린다','넉넉하게 대한다']],
+ ['ENERGY','에너지','몸과 마음의 에너지를 채우는 해',['health','joy'],['에너지를 채운다','잘 쉰다','나를 깨우는 일을 한다']],
+ ['WALK','걷기','걸으며 생각을 정리하는 해',['health','clarity','rest'],['매일 걷는다','걸으며 생각한다','천천히 산책한다']],
+ ['BODY','몸','몸의 소리에 귀 기울이는 해',['health','care'],['몸을 살핀다','스트레칭한다','검진을 챙긴다']],
+ ['PERSIST','끈기','쉽게 포기하지 않는 해',['patience','courage','roots'],['포기하지 않는다','다시 한다','끝까지 간다']],
+ ['SEASON','계절','지금이 어떤 계절인지 아는 해',['patience','clarity'],['때를 안다','지금 할 일을 한다','쉬는 계절도 인정한다']],
+ ['HOPE','희망','다시 희망을 품는 해',['patience','joy','start'],['좋은 것을 기대한다','희망을 말한다','내일을 그린다']],
+ ['NURTURE','기름','작은 것을 정성껏 키우는 해',['care','grow'],['정성껏 키운다','칭찬해준다','시간을 들인다']],
+ ['HUG','안아줌','나와 곁을 안아주는 해',['care','connect'],['안아준다','위로한다','괜찮다고 말해준다']],
+ ['HEAL','회복','다친 마음이 회복되는 해',['care','rest','release'],['회복을 우선한다','도움을 받는다','천천히 낫는다']],
+ ['LIMIT','한계','할 수 있는 만큼만 하는 해',['boundary','rest'],['할 만큼만 한다','무리하지 않는다','한계를 말한다']],
+ ['SPACE','여백','일정에도 마음에도 여백을 두는 해',['boundary','rest','create'],['일정에 여백을 둔다','비워두는 날을 만든다','틈을 지킨다']],
+ ['DECIDE','결단','미루던 결정을 내리는 해',['boundary','courage','clarity'],['결정한다','미루지 않는다','내 결정을 믿는다']]
+].map(([w,ko,d,tags,verbs])=>({w,ko,d,tags,verbs}));
+
+/* ---------- 상태 ---------- */
+const KEY='injoyfull-oneword-2027';
+let S={step:0,text:{},moods:[],scenes:[],areas:[],word:null,own:'',verbs:{},decl:'',recPage:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s) S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const LAST=6;
+
+/* ---------- 칩 ---------- */
+function chips(el,list,key,max){
+  el.innerHTML='';
+  list.forEach(o=>{
+    const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=o.t;
+    if(S[key].includes(o.t))b.classList.add('on');
+    b.onclick=()=>{
+      const i=S[key].indexOf(o.t);
+      if(i>=0)S[key].splice(i,1);
+      else{ if(S[key].length>=max){toast(`최대 ${max}개까지 고를 수 있어요`);return;} S[key].push(o.t);}
+      b.classList.toggle('on');save();update();
+    };
+    el.appendChild(b);
+  });
+}
+chips($('moods'),MOODS,'moods',3);
+chips($('scenes'),SCENES,'scenes',3);
+chips($('areas'),AREAS,'areas',4);
+
+document.querySelectorAll('textarea[data-k]').forEach(t=>{
+  t.value=S.text[t.dataset.k]||'';
+  t.oninput=()=>{S.text[t.dataset.k]=t.value;save();};
+});
+
+/* ---------- 추천 ---------- */
+function scoreNeeds(){
+  const sc={},src={};
+  const add=(n,v,label)=>{sc[n]=(sc[n]||0)+v;(src[n]=src[n]||new Set()).add(label);};
+  S.moods.forEach(t=>MOODS.find(m=>m.t===t).n.forEach(n=>add(n,2,t)));
+  S.scenes.forEach(t=>SCENES.find(m=>m.t===t).n.forEach(n=>add(n,1.5,t)));
+  S.areas.forEach(t=>add(AREAS.find(a=>a.t===t).n,.5,t));
+  const all=Object.values(S.text).join(' ');
+  for(const n in KEYS){
+    let hits=0;
+    KEYS[n].forEach(k=>{ if(all.includes(k)&&hits<2){hits++; add(n,1,'적어주신 말');} });
+  }
+  return {sc,src};
+}
+function ranked(){
+  const {sc,src}=scoreNeeds();
+  return WORDS.map((w,i)=>{
+    let s=0;w.tags.forEach((t,j)=>s+=(sc[t]||0)*(j===0?1:.7));
+    const why=[];w.tags.forEach(t=>{ if(src[t]) why.push({n:t,labels:[...src[t]]}); });
+    return {w,s,i,why};
+  }).sort((a,b)=>b.s-a.s||a.i-b.i);
+}
+function whyText(why){
+  if(!why.length) return '';
+  const labels=[...new Set(why.flatMap(x=>x.labels))].slice(0,3).map(l=>l==='적어주신 말'?l:`'${l}'`);
+  const needs=why.slice(0,2).map(x=>NEED_KO[x.n]).join(' · ');
+  return `${labels.join(', ')}에서 찾은 ${needs}`;
+}
+function renderRecs(){
+  const list=ranked(); const start=S.recPage*8; const page=list.slice(start,start+8);
+  if(page.length<8){S.recPage=0;return renderRecs();}
+  const box=$('recs');box.innerHTML='';
+  page.forEach(r=>{
+    const d=document.createElement('div');d.className='rec'+(S.word===r.w.w&&!S.own?' on':'');
+    d.innerHTML=`<div class="pick">${S.word===r.w.w&&!S.own?'선택됨':'고르기'}</div><div class="w">${r.w.w}</div><div class="ko">${r.w.ko}</div><div class="d">${r.w.d}</div>${r.why.length?`<div class="why">${whyText(r.why)}</div>`:''}`;
+    d.onclick=()=>{S.word=r.w.w;S.own='';$('ownWord').value='';save();renderRecs();update();};
+    box.appendChild(d);
+  });
+}
+$('moreBtn').onclick=()=>{S.recPage++;save();renderRecs();window.scrollTo({top:0,behavior:'smooth'});};
+$('ownWord').value=S.own||'';
+$('ownWord').oninput=e=>{S.own=e.target.value.trim();save();renderRecs();update();};
+
+function current(){
+  if(S.own) {
+    const found=WORDS.find(w=>w.w===S.own.toUpperCase()||w.ko===S.own);
+    return found?{...found,own:true}:{w:S.own.toUpperCase(),ko:'',d:'',verbs:[],own:true};
+  }
+  return WORDS.find(w=>w.w===S.word)||null;
+}
+
+/* ---------- 존재로 살아내기 ---------- */
+const AREA_INFO={
+ '나 자신':['나를 있는 그대로 인정하는 사람','내 마음의 소리를 듣는 사람','비교보다 나의 속도를 믿는 사람','나에게 다정한 사람'],
+ '몸과 건강':['몸의 신호를 존중하는 사람','몸을 돌보는 일을 미루지 않는 사람','건강한 리듬으로 사는 사람'],
+ '가족':['가족 곁에 머무는 사람','아이의 속도를 기다려주는 사람','집을 쉼이 있는 곳으로 만드는 사람','먼저 따뜻하게 말하는 사람'],
+ '일 · 비즈니스':['내 일의 이유를 아는 사람','결과보다 과정을 믿는 사람','흔들려도 내 기준을 지키는 사람','일로 누군가를 돕는 사람'],
+ '관계':['먼저 손 내미는 사람','끝까지 들어주는 사람','곁에 있으면 편안한 사람','고마움을 표현하는 사람'],
+ '배움':['배움 앞에 겸손한 사람','늘 궁금해하고 묻는 사람','배운 것을 나누는 사람'],
+ '창작 · 취미':['일상에서 아름다움을 발견하는 사람','정답 없이 표현하는 사람','만드는 기쁨을 아는 사람'],
+ '쉼':['쉬어도 괜찮다는 걸 아는 사람','멈출 줄 아는 사람','삶의 여백을 지키는 사람'],
+ '돈 · 살림':['가진 것에 감사하는 사람','필요와 욕심을 구분하는 사람','삶을 단정하게 가꾸는 사람'],
+ '공동체 · 나눔':['받은 것을 흘려보내는 사람','이웃을 살피는 사람','함께 자라는 기쁨을 아는 사람']
+};
+const AREA_SCENES={
+ '나 자신':['아침에 5분, 오늘 내 마음을 들여다본다','지친 날 "오늘도 애썼다"고 나에게 말해준다','일주일에 한 번 혼자 걷는 시간을 갖는다','하고 싶던 일을 작게라도 미루지 않고 해본다','잠들기 전 오늘 좋았던 한 가지를 적는다','비교하는 마음이 올라오면 숨을 고르고 멈춘다'],
+ '몸과 건강':['아침에 일어나면 기지개부터 켠다','피곤한 날은 약속을 줄이고 일찍 잔다','하루 한 번 밖에 나가 햇빛을 쬔다','서서 먹지 않고 앉아서 천천히 먹는다','계단을 만나면 걸어서 오른다','아플 때 참지 않고 병원에 간다'],
+ '가족':['아이가 말할 때 휴대폰을 내려놓는다','저녁 식탁에서 서로의 하루를 묻는다','잠들기 전 한 사람씩 안아준다','바쁜 날에도 "고마워"를 먼저 말한다','주말 한나절은 가족과 산책한다','부모님께 먼저 안부 전화를 건다'],
+ '일 · 비즈니스':['하루를 시작하며 가장 중요한 한 가지를 고른다','결과가 아쉬워도 배운 점을 한 줄 적는다','함께 일하는 사람에게 고마움을 먼저 전한다','맡기 어려운 일은 정중히 거절한다','막힐 때 혼자 끙끙대지 않고 묻는다','퇴근 시간에는 노트북을 닫는다'],
+ '관계':['떠오르는 사람에게 짧은 안부 문자를 보낸다','대화할 때 내 말보다 질문을 먼저 한다','서운한 마음은 쌓아두지 않고 부드럽게 말한다','소중한 사람의 기념일을 기억해 챙긴다','헤어질 때 고마웠던 점을 한마디 전한다'],
+ '배움':['궁금한 게 생기면 그날 바로 찾아본다','가방에 늘 읽을 책 한 권을 넣고 다닌다','배운 것을 가족이나 친구에게 이야기해 준다','모르는 건 모른다고 말하고 묻는다','새로운 수업이나 모임에 한 번 가본다'],
+ '창작 · 취미':['산책하며 마음에 드는 색과 장면을 사진으로 남긴다','잘하려 하지 않고 손 가는 대로 그려본다','주말에 한 시간은 좋아하는 것을 만든다','버려질 재료로 작은 것을 만들어 본다','만든 것을 부끄러워하지 않고 보여준다'],
+ '쉼':['잠들기 30분 전에는 휴대폰을 멀리 둔다','달력에 아무 일정 없는 날을 먼저 표시한다','쉬는 날엔 일 메시지를 열지 않는다','따뜻한 차를 마시며 아무것도 안 하는 10분을 갖는다','지칠 때 "오늘은 쉬어도 돼"라고 허락한다'],
+ '돈 · 살림':['사기 전에 "정말 필요한가" 한 번 더 묻는다','한 달에 한 번 가계부를 펴고 돌아본다','안 쓰는 물건을 정리해 나눈다','장보기 전에 냉장고부터 열어본다','작은 금액이라도 나를 위한 저축을 한다'],
+ '공동체 · 나눔':['엘리베이터에서 이웃에게 먼저 인사한다','내가 잘하는 것으로 누군가를 한 번 돕는다','모임에 새로 온 사람에게 먼저 말을 건다','받은 도움을 다른 사람에게 흘려보낸다','동네 가게와 사람들을 기억하고 반가워한다']
+};
+S.vbe=S.vbe||{};S.vact=S.vact||{};
+function areaKeys(){return S.areas.length?S.areas:['영역 1','영역 2','영역 3'];}
+function beingOf(w){return w&&w.d?w.d.replace(/해$/,'사람'):'';}
+function renderVerbs(){
+  const w=current(); if(!w)return;
+  $('wTitle').textContent=w.w;
+  const box=$('verbAreas');box.innerHTML='';
+  const colors=['var(--orange)','var(--green)','var(--magenta)','var(--violet)'];
+  areaKeys().forEach((a,i)=>{
+    const ex=AREA_INFO[a]||[];
+    const d=document.createElement('div');d.className='area';
+    const h=document.createElement('div');h.className='an';h.style.color=colors[i%4];h.textContent=S.areas.length?a:'영역 '+(i+1);
+    d.appendChild(h);
+    if(!S.areas.length){
+      const nm=document.createElement('input');nm.type='text';nm.placeholder='이 자리의 이름 (예: 가족, 일, 나 자신)';nm.style.marginBottom='10px';
+      nm.value=S.vbe['__name'+i]||'';nm.oninput=()=>{S.vbe['__name'+i]=nm.value;save();};d.appendChild(nm);
+    }
+    const l1=document.createElement('div');l1.className='mini-l';l1.textContent=`이 자리에서 나는 어떤 사람인가요?`;d.appendChild(l1);
+    const b=document.createElement('input');b.type='text';b.placeholder='나는 ___ 사람이다';
+    b.value=S.vbe[a]||'';b.oninput=()=>{S.vbe[a]=b.value;save();};d.appendChild(b);
+    const c=document.createElement('div');c.className='chips';c.style.marginTop='10px';
+    const pick=v=>{const x=document.createElement('button');x.type='button';x.className='chip sm';x.textContent=v;x.onclick=()=>{b.value=v;S.vbe[a]=v;save();};return x;};
+    const bw=beingOf(w); if(bw){c.appendChild(pick(bw));}
+    ex.forEach(v=>c.appendChild(pick(v)));
+    if(c.children.length)d.appendChild(c);
+    // 선택: 그 모습이 드러나는 장면
+    const det=document.createElement('details');det.className='opt';if(S.vact[a])det.open=true;
+    const sm=document.createElement('summary');sm.textContent='그런 사람은 일상에서 어떤 모습일까요? (선택)';det.appendChild(sm);
+    const t=document.createElement('textarea');t.rows=2;t.placeholder='떠오르는 장면이나 작은 습관 하나';
+    t.value=S.vact[a]||'';t.oninput=()=>{S.vact[a]=t.value;save();};det.appendChild(t);
+    const hint=document.createElement('div');hint.className='mini-l';hint.style.marginTop='0';hint.textContent='떠오르는 장면을 골라도, 내 말로 써도 좋아요. 여러 개 고를 수 있어요.';det.insertBefore(hint,t);
+    const sc=AREA_SCENES[a]||w.verbs||[];
+    if(sc.length){const c2=document.createElement('div');c2.className='chips';c2.style.marginTop='8px';
+      sc.forEach(v=>{const x=document.createElement('button');x.type='button';x.className='chip sm alt';x.textContent=v;
+        x.onclick=()=>{const cur=t.value.trim();if(cur.split('\n').includes(v))return;t.value=cur?cur+'\n'+v:v;S.vact[a]=t.value;save();};c2.appendChild(x);});
+      det.appendChild(c2);}
+    d.appendChild(det);
+    box.appendChild(d);
+  });
+  if(!S.decl){S.decl=w.ko?`나는 ${w.ko}의 사람이다.`:`2027년, 나는 ${w.w}의 사람으로 산다.`;}
+  $('decl').value=S.decl;$('declEn').value=S.declEn||'';declCount();renderDeclSug();
+}
+function core(t){return (t||'').trim().replace(/^나는\s*/,'').replace(/(이다|입니다)?[.!]?$/,'').trim();}
+function shortForms(t){
+  const out=[];t=(t||'').trim();if(!t)return out;
+  // 1) 첫 마디만: 쉼표·마침표·'~이기에/~해서/~하고' 앞까지
+  const first=t.split(/\s*(?:,|\.|—|;|·|이기에|이라서|이니까|하기에|해서|하며|하고|면서)\s*/)[0].trim();
+  const fix=x=>{x=core(x);if(!x)return '';if(/사람$/.test(x))return `나는 ${x}이다.`;if(/^[A-Za-z]/.test(x))return x.replace(/[.!]*$/,'.');return /[다요]$/.test(x)?x+'.':`나는 ${x}.`;};
+  if(first&&first.length>=4&&first.length<t.length-2)out.push(fix(first));
+  // 2) '사람'으로 끝나면 끝의 꾸밈말만 남기기
+  const c=core(first||t);
+  if(/사람$/.test(c)){const tk=c.split(/\s+/);if(tk.length>5)out.push(`나는 ${tk.slice(-3).join(' ')}이다.`);}
+  return out.filter(x=>x&&x.length<=26);
+}
+function declSugs(){
+  const w=current();if(!w)return [];
+  const out=[],add=t=>{t=(t||'').trim();if(t&&t.length<=32&&!out.includes(t))out.push(t);};
+  const typed=(S.declLong||'').trim();
+  const srcs=[typed,(S.text.be||'').trim(),...areaKeys().map(a=>(S.vbe[a]||'').trim())].filter(Boolean);
+  // 내가 쓴 말을 짧게 줄인 문장이 먼저
+  srcs.forEach(x=>shortForms(x).forEach(add));
+  const be3=core(S.text.be);
+  if(be3)add(/사람$/.test(be3)?`나는 ${be3}이다.`:`나는 ${be3}.`);
+  if(w.ko)add(`나는 ${w.ko}의 사람이다.`);
+  areaKeys().forEach(a=>{const v=core(S.vbe[a]);if(v&&/사람$/.test(v))add(`나는 ${v}이다.`);});
+  const hear=(S.text.hear||'').trim().split('\n')[0];
+  if(hear&&hear.length<=22)add(`"${hear.replace(/["“”]/g,'')}"`);
+  return out.slice(0,6);
+}
+function renderDeclSug(){
+  const w=current();
+  const box=$('declSug');box.innerHTML='';
+  declSugs().forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip sm';b.textContent=t;
+    b.onclick=()=>{$('decl').value=t;S.decl=t;save();declCount();};box.appendChild(b);});
+  const en=$('declEnSug');en.innerHTML='';
+  if(w){[`${w.w} — my word for 2027.`,`I am a person of ${w.w.toLowerCase()}.`,`This year, I choose ${w.w.toLowerCase()}.`].forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.className='chip sm alt';b.textContent=t;
+    b.onclick=()=>{$('declEn').value=t;S.declEn=t;save();};en.appendChild(b);});}
+}
+function declCount(){const n=($('decl').value||'').length;$('declCount').textContent=n?`${n}자${n>30?' · 조금 길어요. 카드에서는 글자가 작아져요':''}`:'';}
+let dT;$('decl').oninput=e=>{S.decl=e.target.value;if(S.decl.length>20)S.declLong=S.decl;save();declCount();clearTimeout(dT);dT=setTimeout(renderDeclSug,600);};
+$('declEn').oninput=e=>{S.declEn=e.target.value;save();};
+
+/* ---------- 카드 ---------- */
+function verbLines(){
+  return areaKeys().map((a,i)=>{
+    const name=S.areas.length?a:(S.vbe['__name'+i]||'');
+    let be=(S.vbe[a]||'').trim();
+    if(be&&!/^나는/.test(be))be='나는 '+be;
+    if(be&&!/[다.]$/.test(be))be+=(/사람$/.test(be)?'이다':'');
+    const acts=(S.vact[a]||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    return (be||acts.length)?{name,be,acts}:null;
+  }).filter(Boolean);
+}
+function lines(ctx,text,maxW){
+  const out=[];let line='';
+  text.split(/(\s+)/).forEach(tok=>{
+    if(!tok)return;
+    const t=line+tok;
+    if(ctx.measureText(t).width<=maxW){line=t;return;}
+    if(line.trim()){out.push(line.trim());line='';}
+    if(/^\s+$/.test(tok))return;
+    if(ctx.measureText(tok).width<=maxW){line=tok;return;}
+    [...tok].forEach(ch=>{const u=line+ch;if(ctx.measureText(u).width>maxW&&line){out.push(line);line=ch;}else line=u;});
+  });
+  if(line.trim())out.push(line.trim());return out;
+}
+/* ---------- 카드 그림 ---------- */
+const NEED_COLOR={rest:'#2400CC',focus:'#2400CC',courage:'#FC6018',connect:'#CC00B4',grow:'#00B484',joy:'#FCD818',roots:'#00B484',clarity:'#30B4FC',start:'#FC6018',release:'#FC9CF0',create:'#CC00B4',gratitude:'#FCD818',health:'#00B484',patience:'#30B4FC',care:'#FC9CF0',boundary:'#2400CC'};
+const NEED_MOTIF={rest:'moon',focus:'target',courage:'flame',connect:'venn',grow:'sprout',joy:'sun',roots:'tree',clarity:'compass',start:'door',release:'feather',create:'brush',gratitude:'cup',health:'heart',patience:'hourglass',care:'can',boundary:'house'};
+const WORD_MOTIF={HOME:'house',NEST:'house',WINDOW:'window',SEE:'window',DOOR:'door',BEGIN:'door',OPEN:'door',WELCOME:'door',SEED:'sprout',GROW:'sprout',BLOOM:'sprout',LIGHT:'sun',SUN:'sun',JOY:'sun',DAWN:'sun',COMPASS:'compass',DIRECTION:'compass',VISION:'compass',TABLE:'cup',TOGETHER:'venn',BRIDGE:'venn',FRIEND:'venn',CARE:'can',TEND:'can',NURTURE:'can',WAIT:'hourglass',RIPEN:'hourglass',SEASON:'hourglass',BREATHE:'feather',RELEASE:'feather',FREE:'feather',LIGHTEN:'feather',FIRE:'flame',SPARK:'flame',BRAVE:'flame',ROOT:'tree',GROUND:'tree',ANCHOR:'tree',STEADY:'tree',REST:'moon',CALM:'moon',QUIET:'moon',STILL:'moon',FOCUS:'target',ONE:'target',ESSENTIAL:'target',CREATE:'brush',ART:'brush',COLOR:'brush',DESIGN:'brush',MAKE:'brush',GRATEFUL:'cup',ENOUGH:'cup',GIFT:'cup',MOVE:'heart',WELL:'heart',BODY:'heart',HEAL:'heart',KIND:'heart',WARM:'heart',HUG:'heart'};
+function motifOf(w){
+  if(WORD_MOTIF[w.w]) return WORD_MOTIF[w.w];
+  const t=(w.tags||[])[0]; return NEED_MOTIF[t]||'sprout';
+}
+function colorOf(w){const t=(w.tags||[])[0];return NEED_COLOR[t]||'#FC6018';}
+function inkOf(c){return {'#FCD818':'#b58f00','#FC9CF0':'#CC00B4','#30B4FC':'#1a8ccc'}[c]||c;}
+function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%1000)/1000;};}
+function blob(ctx,cx,cy,r,rnd){
+  const n=7,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rr=r*(0.82+rnd()*0.3);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]);}
+  ctx.beginPath();
+  for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n];const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;if(i===0)ctx.moveTo(mx,my);else ctx.quadraticCurveTo(p[0],p[1],mx,my);}
+  const p=pts[0],q=pts[1];ctx.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2);ctx.closePath();
+}
+/* 각 그림: fill 단계(색 면, 살짝 어긋나게) + line 단계(선) — 리소그래프 느낌 */
+const MOTIFS={
+  sprout(c,f){ if(f){c.beginPath();c.ellipse(-55,-40,60,30,-0.6,0,7);c.fill();c.beginPath();c.ellipse(60,-85,66,32,0.6,0,7);c.fill();return;}
+    c.beginPath();c.moveTo(0,130);c.bezierCurveTo(5,60,-5,0,0,-60);c.stroke();
+    c.beginPath();c.moveTo(0,-10);c.quadraticCurveTo(-60,-10,-110,-70);c.quadraticCurveTo(-40,-80,0,-10);c.stroke();
+    c.beginPath();c.moveTo(0,-60);c.quadraticCurveTo(60,-60,120,-120);c.quadraticCurveTo(50,-135,0,-60);c.stroke();
+    c.beginPath();c.moveTo(-120,130);c.lineTo(120,130);c.stroke();},
+  sun(c,f){ if(f){c.beginPath();c.arc(0,0,78,0,7);c.fill();return;}
+    c.beginPath();c.arc(0,0,72,0,7);c.stroke();
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2;c.beginPath();c.moveTo(Math.cos(a)*105,Math.sin(a)*105);c.lineTo(Math.cos(a)*(i%2?135:150),Math.sin(a)*(i%2?135:150));c.stroke();}},
+  moon(c,f){ if(f){c.beginPath();c.arc(0,0,110,0,7);c.fill();return;}
+    c.beginPath();c.arc(0,0,105,0.9,5.4);c.bezierCurveTo(-10,-70,-20,60,65,82);c.stroke();
+    [[95,-90,10],[130,-20,7],[60,-135,6]].forEach(([x,y,r])=>{c.beginPath();c.moveTo(x-r*1.6,y);c.lineTo(x+r*1.6,y);c.moveTo(x,y-r*1.6);c.lineTo(x,y+r*1.6);c.stroke();});},
+  flame(c,f){ if(f){c.beginPath();c.moveTo(0,-140);c.bezierCurveTo(90,-40,110,40,60,110);c.quadraticCurveTo(0,150,-60,110);c.bezierCurveTo(-110,40,-60,-40,0,-140);c.fill();return;}
+    c.beginPath();c.moveTo(0,-150);c.bezierCurveTo(90,-50,110,40,60,105);c.quadraticCurveTo(0,145,-60,105);c.bezierCurveTo(-110,40,-60,-50,0,-150);c.stroke();
+    c.beginPath();c.moveTo(0,-30);c.bezierCurveTo(40,20,40,70,0,100);c.bezierCurveTo(-40,70,-35,20,0,-30);c.stroke();},
+  venn(c,f){ if(f){c.beginPath();c.arc(-48,0,95,0,7);c.fill();return;}
+    c.beginPath();c.arc(-52,0,100,0,7);c.stroke();c.beginPath();c.arc(52,0,100,0,7);c.stroke();},
+  tree(c,f){ if(f){c.beginPath();c.arc(0,-70,95,0,7);c.fill();return;}
+    c.beginPath();c.arc(0,-75,95,0,7);c.stroke();
+    c.beginPath();c.moveTo(0,20);c.lineTo(0,90);c.stroke();
+    c.beginPath();c.moveTo(-130,90);c.lineTo(130,90);c.stroke();
+    c.beginPath();c.moveTo(0,90);c.quadraticCurveTo(-30,120,-80,140);c.moveTo(0,90);c.quadraticCurveTo(30,125,70,145);c.moveTo(0,90);c.lineTo(0,150);c.stroke();},
+  compass(c,f){ if(f){c.beginPath();c.moveTo(0,-110);c.lineTo(28,0);c.lineTo(0,110);c.lineTo(-28,0);c.closePath();c.fill();return;}
+    c.beginPath();c.arc(0,0,130,0,7);c.stroke();
+    c.beginPath();c.moveTo(0,-105);c.lineTo(26,0);c.lineTo(0,105);c.lineTo(-26,0);c.closePath();c.stroke();
+    c.beginPath();c.moveTo(-26,0);c.lineTo(26,0);c.stroke();
+    [0,1,2,3].forEach(i=>{const a=i*Math.PI/2;c.beginPath();c.moveTo(Math.cos(a)*130,Math.sin(a)*130);c.lineTo(Math.cos(a)*150,Math.sin(a)*150);c.stroke();});},
+  door(c,f){ if(f){c.beginPath();c.moveTo(-70,130);c.lineTo(-70,-40);c.arc(0,-40,70,Math.PI,0);c.lineTo(70,130);c.closePath();c.fill();return;}
+    c.beginPath();c.moveTo(-75,135);c.lineTo(-75,-45);c.arc(0,-45,75,Math.PI,0);c.lineTo(75,135);c.stroke();
+    c.beginPath();c.arc(45,40,7,0,7);c.stroke();
+    c.beginPath();c.moveTo(-140,135);c.lineTo(140,135);c.stroke();
+    [[-120,-60],[-135,10],[120,-60],[135,10]].forEach(([x,y])=>{c.beginPath();c.moveTo(x*0.8,y*0.8);c.lineTo(x,y);c.stroke();});},
+  window(c,f){ if(f){c.fillRect(-95,-110,190,220);return;}
+    c.strokeRect(-100,-120,200,230);c.beginPath();c.moveTo(0,-120);c.lineTo(0,110);c.moveTo(-100,-5);c.lineTo(100,-5);c.stroke();
+    c.beginPath();c.moveTo(-130,110);c.lineTo(130,110);c.stroke();},
+  feather(c,f){ if(f){c.beginPath();c.moveTo(-90,120);c.bezierCurveTo(-60,-40,40,-120,110,-130);c.bezierCurveTo(90,-40,10,60,-90,120);c.fill();return;}
+    c.beginPath();c.moveTo(-110,140);c.bezierCurveTo(-40,40,30,-60,110,-140);c.stroke();
+    c.beginPath();c.moveTo(-80,100);c.bezierCurveTo(-60,-40,40,-120,110,-140);c.bezierCurveTo(90,-40,20,60,-80,100);c.stroke();
+    for(let i=0;i<5;i++){const t=i/5;c.beginPath();c.moveTo(-60+t*140,70-t*170);c.lineTo(-20+t*140,60-t*150+20);c.stroke();}},
+  brush(c,f){ if(f){c.beginPath();c.moveTo(-140,70);c.bezierCurveTo(-60,10,0,120,70,50);c.bezierCurveTo(110,10,130,60,150,40);c.lineTo(150,90);c.bezierCurveTo(100,130,40,150,-140,110);c.fill();return;}
+    c.beginPath();c.moveTo(-130,90);c.bezierCurveTo(-60,30,0,140,70,70);c.bezierCurveTo(110,30,130,80,150,60);c.stroke();
+    c.save();c.rotate(-0.7);c.strokeRect(-10,-150,22,140);c.beginPath();c.moveTo(-14,-10);c.quadraticCurveTo(1,40,16,-10);c.stroke();c.restore();},
+  cup(c,f){ if(f){c.beginPath();c.moveTo(-85,-10);c.lineTo(85,-10);c.lineTo(70,110);c.lineTo(-70,110);c.closePath();c.fill();return;}
+    c.beginPath();c.moveTo(-90,-20);c.lineTo(90,-20);c.lineTo(72,115);c.lineTo(-72,115);c.closePath();c.stroke();
+    c.beginPath();c.arc(105,40,32,-1.3,1.3);c.stroke();
+    [-40,0,40].forEach(x=>{c.beginPath();c.moveTo(x,-50);c.bezierCurveTo(x+20,-80,x-20,-100,x,-135);c.stroke();});},
+  heart(c,f){ if(f){c.beginPath();c.moveTo(0,110);c.bezierCurveTo(-150,10,-90,-120,0,-50);c.bezierCurveTo(90,-120,150,10,0,110);c.fill();return;}
+    c.beginPath();c.moveTo(0,115);c.bezierCurveTo(-160,10,-95,-130,0,-55);c.bezierCurveTo(95,-130,160,10,0,115);c.stroke();
+    c.beginPath();c.moveTo(-150,10);c.lineTo(-50,10);c.lineTo(-25,-40);c.lineTo(10,60);c.lineTo(35,10);c.lineTo(150,10);c.stroke();},
+  hourglass(c,f){ if(f){c.beginPath();c.moveTo(-60,110);c.lineTo(60,110);c.lineTo(0,40);c.closePath();c.fill();return;}
+    c.beginPath();c.moveTo(-95,-130);c.lineTo(95,-130);c.moveTo(-95,130);c.lineTo(95,130);c.stroke();
+    c.beginPath();c.moveTo(-75,-130);c.bezierCurveTo(-75,-40,-10,-20,-10,0);c.bezierCurveTo(-10,20,-75,40,-75,130);c.moveTo(75,-130);c.bezierCurveTo(75,-40,10,-20,10,0);c.bezierCurveTo(10,20,75,40,75,130);c.stroke();},
+  can(c,f){ if(f){c.beginPath();c.ellipse(70,-80,40,55,0.4,0,7);c.fill();c.fillRect(-90,-10,150,120);return;}
+    c.beginPath();c.moveTo(-90,-20);c.lineTo(60,-20);c.lineTo(50,115);c.lineTo(-80,115);c.closePath();c.stroke();
+    c.beginPath();c.moveTo(-90,10);c.bezierCurveTo(-150,10,-150,80,-85,85);c.stroke();
+    c.beginPath();c.moveTo(55,20);c.lineTo(140,-60);c.stroke();
+    [[150,-30],[165,5],[140,20]].forEach(([x,y])=>{c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+8,y+14,x,y+18);c.quadraticCurveTo(x-8,y+14,x,y);c.stroke();});
+    c.beginPath();c.moveTo(-60,-20);c.quadraticCurveTo(-15,-80,30,-20);c.stroke();},
+  target(c,f){ if(f){c.beginPath();c.arc(0,0,60,0,7);c.fill();return;}
+    [130,85,40].forEach(r=>{c.beginPath();c.arc(0,0,r,0,7);c.stroke();});c.beginPath();c.arc(0,0,8,0,7);c.fillStyle='#111E2C';c.fill();},
+  house(c,f){ if(f){c.beginPath();c.moveTo(-110,-10);c.lineTo(0,-110);c.lineTo(110,-10);c.lineTo(110,120);c.lineTo(-110,120);c.closePath();c.fill();return;}
+    c.beginPath();c.moveTo(-140,-5);c.lineTo(0,-130);c.lineTo(140,-5);c.stroke();
+    c.beginPath();c.moveTo(-105,-30);c.lineTo(-105,125);c.lineTo(105,125);c.lineTo(105,-30);c.stroke();
+    c.beginPath();c.moveTo(-25,125);c.lineTo(-25,50);c.lineTo(25,50);c.lineTo(25,125);c.stroke();
+    c.beginPath();c.arc(0,-40,18,0,7);c.stroke();}
+};
+function drawSketch(ctx,w,cx,cy,scale){
+  const m=MOTIFS[motifOf(w)]||MOTIFS.sprout, col=colorOf(w), rnd=seeded(w.w);
+  ctx.save();ctx.fillStyle=col;ctx.globalAlpha=0.16;blob(ctx,cx,cy,175*scale,rnd);ctx.fill();ctx.restore();
+  ctx.save();ctx.translate(cx+14*scale,cy+12*scale);ctx.scale(scale,scale);ctx.fillStyle=col;ctx.globalAlpha=col==='#FCD818'?0.95:0.8;m(ctx,true);ctx.restore();
+  ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.strokeStyle='#111E2C';ctx.lineWidth=6.5/scale*scale;ctx.lineCap='round';ctx.lineJoin='round';m(ctx,false);ctx.restore();
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+async function drawCard(){
+  try{await document.fonts.ready}catch(e){}
+  const w=current(); const cv=$('cv'),ctx=cv.getContext('2d');
+  const F=getComputedStyle(document.body).fontFamily;
+  const W=1080,H=1350,X=90,MAXW=900;cv.width=W;cv.height=H;
+  const col=colorOf(w);
+  ctx.fillStyle='#FBF7EF';ctx.fillRect(0,0,W,H);
+  // 내용이 많으면 위쪽(그림·단어)을 작게
+  const Vpre=verbLines();
+  const load=Vpre.reduce((n,v)=>n+(v.name?1:0)+(v.be?1.4:0)+Math.min(2,v.acts.length)*0.9,0)+(S.decl&&S.decl.length>40?1.5:0)+((S.declEn||'').trim()?1:0);
+  const compact=load>9;
+  drawSketch(ctx,w,compact?830:800,compact?230:270,compact?0.8:0.98);
+  // 라벨
+  ctx.textAlign='left';ctx.fillStyle=inkOf(col);ctx.beginPath();ctx.arc(X+8,112,8,0,7);ctx.fill();
+  ctx.fillStyle='#111E2C';ctx.font=`500 26px ${F}`;ctx.fillText('MY ONE WORD 2027',X+28,121);
+  // 단어
+  let size=compact?128:166;ctx.font=`500 ${size}px ${F}`;
+  while(ctx.measureText(w.w).width>MAXW&&size>64){size-=4;ctx.font=`500 ${size}px ${F}`;}
+  const wy=compact?470:595;
+  ctx.fillStyle='#111E2C';ctx.fillText(w.w,X-6,wy);
+  let y=wy+62;
+  if(w.ko){ctx.font=`500 ${compact?30:34}px ${F}`;ctx.fillStyle=inkOf(col);ctx.fillText(w.ko,X,y);y+=compact?46:52;}
+  const bw=beingOf(w);
+  if(bw){ctx.font=`400 31px ${F}`;ctx.fillStyle='#3a3742';const L=lines(ctx,bw,MAXW).slice(0,2);L.forEach((l,i)=>ctx.fillText(l,X,y+i*44));y+=L.length*44;}
+  y+=compact?20:28;ctx.strokeStyle='#e3dccd';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,y);ctx.lineTo(X+MAXW,y);ctx.stroke();y+=compact?48:56;
+  // 선언 박스 (아래부터 고정)
+  let decH=0,decL=[],decSize=34,enL=[],enSize=26;
+  const EN=(S.declEn||'').trim();
+  if(S.decl||EN){
+    const maxK=EN?2:3;
+    for(decSize=34;decSize>=20;decSize-=2){ctx.font=`500 ${decSize}px ${F}`;decL=S.decl?lines(ctx,S.decl,840):[];if(decL.length<=(decSize>28?2:maxK))break;}
+    if(EN){for(enSize=Math.min(28,decSize-4);enSize>=18;enSize-=2){ctx.font=`400 ${enSize}px ${F}`;enL=lines(ctx,EN,840);if(enL.length<=2)break;}}
+    decH=decL.length*decSize*1.45+enL.length*enSize*1.4+(enL.length&&decL.length?14:0)+56;
+  }
+  const footY=H-52, decTop=footY-38-decH, bottom=(decH?decTop:footY-30)-34;
+  // 영역: 자리에 맞게 글자 크기를 줄여서 맞춤
+  const V=verbLines();
+  const measure=(s,acts)=>{let h=0;V.forEach(v=>{
+      if(v.name)h+=40*s;
+      if(v.be){ctx.font=`500 ${Math.round(31*s)}px ${F}`;h+=lines(ctx,v.be,MAXW-36).length*44*s;}
+      if(acts){ctx.font=`400 ${Math.round(25*s)}px ${F}`;v.acts.slice(0,acts).forEach(a=>h+=lines(ctx,'· '+a,MAXW-36).length*36*s+4);}
+      h+=26*s;});return h;};
+  let s=1,acts=2;
+  for(acts=2;acts>=0;acts--){s=1;while(measure(s,acts)>bottom-y&&s>0.62)s-=0.02;if(measure(s,acts)<=bottom-y)break;}
+  if(acts<0)acts=0;
+  const vc=['#FC6018','#00B484','#CC00B4','#2400CC'];
+  V.forEach((v,i)=>{
+    if(y>bottom)return;
+    ctx.fillStyle=vc[i%4];ctx.beginPath();ctx.arc(X+8,y-10*s,8*s,0,7);ctx.fill();
+    if(v.name){ctx.font=`500 ${Math.round(24*s)}px ${F}`;ctx.fillStyle='#8a8578';ctx.fillText(v.name,X+32,y);y+=40*s;}
+    if(v.be){ctx.font=`500 ${Math.round(31*s)}px ${F}`;ctx.fillStyle='#1f1d24';lines(ctx,v.be,MAXW-36).forEach(l=>{ctx.fillText(l,X+32,y);y+=44*s;});}
+    if(acts){ctx.font=`400 ${Math.round(25*s)}px ${F}`;ctx.fillStyle='#6b6774';v.acts.slice(0,acts).forEach(a=>{lines(ctx,'· '+a,MAXW-36).forEach(l=>{ctx.fillText(l,X+32,y+2);y+=36*s;});y+=4;});}
+    y+=26*s;
+  });
+  if(decH){
+    ctx.fillStyle='#111E2C';rr(ctx,60,decTop,W-120,decH,32);ctx.fill();
+    ctx.textAlign='center';let yy=decTop+28;
+    if(enL.length){ctx.font=`400 ${enSize}px ${F}`;ctx.fillStyle='rgba(255,255,255,.72)';enL.forEach(l=>{yy+=enSize*1.05;ctx.fillText(l,W/2,yy);yy+=enSize*0.35;});if(decL.length)yy+=14;}
+    ctx.font=`500 ${decSize}px ${F}`;ctx.fillStyle='#ffffff';
+    decL.forEach((l,i)=>{yy+=decSize*1.05;ctx.fillText(l,W/2,yy);yy+=decSize*0.4;});ctx.textAlign='left';
+  }
+  ctx.fillStyle='#9a958a';ctx.font=`400 22px ${F}`;ctx.textAlign='center';
+  ctx.fillText('in:JOYFULL · 한 해를 돌아보고, 한 단어로 다시 시작하기',W/2,footY);ctx.textAlign='left';
+  const url=cv.toDataURL('image/png');
+  $('cardImg').src=url;$('dl').href=url;$('dl').download=`my-oneword-2027-${w.w.toLowerCase()}.png`;
+}
+
+$('copyBtn').onclick=()=>{
+  const w=current();
+  const out=[`MY ONE WORD 2027 · ${w.w}${w.ko?' ('+w.ko+')':''}`];
+  if(beingOf(w))out.push(beingOf(w));
+  out.push('');
+  verbLines().forEach(l=>{if(l.name)out.push(`[${l.name}]`);if(l.be)out.push(l.be);l.acts.forEach(a=>out.push('· '+a));out.push('');});
+  if((S.declEn||'').trim())out.push(S.declEn.trim());
+  if(S.decl)out.push(S.decl);
+  const t=out.join('\n').trim();
+  const box=$('copyBox');box.value=t;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사했어요')).catch(()=>{box.style.display='block';box.select();toast('아래 글을 길게 눌러 복사하세요');});
+};
+
+let armed=false;
+$('restart').onclick=()=>{
+  if(!armed){armed=true;$('restart').textContent='정말 지울까요? 한 번 더 누르면 처음부터 시작해요';setTimeout(()=>{armed=false;$('restart').textContent='처음부터 다시 하기';},4000);return;}
+  try{localStorage.removeItem(KEY)}catch(e){} location.reload();
+};
+
+/* ---------- 이동 ---------- */
+function canNext(){
+  if(S.step===2) return S.moods.length>0||S.scenes.length>0;
+  if(S.step===4) return !!current();
+  return true;
+}
+function go(n){
+  S.step=Math.max(0,Math.min(LAST,n));save();
+  track('oneword_step',{step:S.step});
+  if(S.step===LAST){const cw=current();track('oneword_complete');}
+  document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('on',i===S.step));
+  if(S.step===4) renderRecs();
+  if(S.step===5) renderVerbs();
+  if(S.step===6) drawCard();
+  window.scrollTo({top:0});update();
+}
+function update(){
+  $('bar').style.width=(S.step/LAST*100)+'%';
+  $('prev').style.display=S.step===0?'none':'';
+  const labels=['시작하기','다음','다음','단어 추천받기','이 단어로 할게요','카드 만들기','완료'];
+  $('next').textContent=labels[S.step];
+  $('next').style.display=S.step===LAST?'none':'';
+  $('next').disabled=!canNext();
+  if(S.step===LAST){$('prev').textContent='고치기';$('prev').style.flex='1';}else{$('prev').textContent='이전';$('prev').style.flex='';}
+}
+$('next').onclick=()=>{ if(canNext()) go(S.step+1); else if(S.step===2) toast('마음에 가까운 말이나 장면을 하나 이상 골라주세요'); };
+$('prev').onclick=()=>go(S.step-1);
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800);}
+/* 저장: claude.ai 안에서는 downloads 기능, 홈페이지 등 일반 웹에서는 기본 링크 */
+let DL=null;
+try{ if(window.claude&&window.claude.use) window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{}); }catch(e){}
+$('dl').addEventListener('click',e=>{
+  if(!DL) return;
+  e.preventDefault();
+  const name=$('dl').download||'my-oneword-2027.png';
+  $('cv').toBlob(b=>{
+    DL.save({filename:name,data:b}).then(()=>toast('저장했어요')).catch(err=>{
+      if(err&&err.code==='declined') return;
+      toast('여기서는 저장이 어려워요. 카드를 길게 눌러 저장해 주세요');
+    });
+  },'image/png');
+});
+
+/* 공유하기: 카드 + 링크. 홈페이지에서는 휴대폰 공유창, 그 밖에서는 링크 복사 */
+const HOME_URL='https://myinjoyfull.com/oneword/';
+function shareURL(){
+  try{ if(/^https?:$/.test(location.protocol)&&!/claude|anthropic|localhost/.test(location.hostname)) return location.origin+location.pathname+'?from=share'; }catch(e){}
+  return HOME_URL;
+}
+/* 기록은 어느 단계까지 왔는지만 — 고른 말·단어·적은 글은 보내지 않는다 */
+function track(name,params){ try{ const gc=window.goatcounter; if(gc&&gc.count){ const p=params&&params.step!=null?' '+params.step:''; gc.count({path:'원워드: '+name+p,title:'원워드',event:true}); } }catch(e){} }
+$('shareBtn').addEventListener('click',()=>{
+  const w=current(); if(!w) return;
+  const url=shareURL();
+  const text=`2027년, 나의 한 단어는 ${w.w}${w.ko?' ('+w.ko+')':''}.\n${S.decl||''}\n\n당신의 한 단어도 찾아보세요 — 20분이면 충분해요.\n${url}`;
+  track('oneword_share');
+  $('cv').toBlob(async b=>{
+    try{
+      const file=new File([b],`my-oneword-2027-${w.w.toLowerCase()}.png`,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text,title:'나만의 원워드 찾기'}); return; }
+      if(navigator.share){ await navigator.share({text,title:'나만의 원워드 찾기',url}); return; }
+      throw new Error('no-share');
+    }catch(err){
+      if(err&&err.name==='AbortError') return;
+      const box=$('copyBox');box.value=text;
+      (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('공유 문구와 링크를 복사했어요. 카드 이미지와 함께 보내주세요')).catch(()=>{box.style.display='block';box.select();toast('아래 글을 길게 눌러 복사하세요');});
+    }
+  },'image/png');
+});
+try{ if(new URLSearchParams(location.search).get('from')==='share') track('oneword_visit_from_share'); }catch(e){}
+$('wsBtn').addEventListener('click',()=>track('oneword_workshop_click'));
+go(S.step);
+</script>
+<script src="/log.js?v=2" defer></script>
+</body>
+</html>
