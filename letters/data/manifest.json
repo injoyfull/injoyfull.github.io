@@ -134,71 +134,78 @@
     },
     {
      "id": "kids-tue-04",
-     "title": "가을을 디자인하다 네 번째, 그림자",
-     "date": "2026.09.22",
-     "file": "kids-tue-04.json"
-    },
-    {
-     "id": "kids-tue-05",
-     "title": "생각 근육을 키우다 첫 번째, 집",
-     "date": "2026.10.06",
-     "file": "kids-tue-05.json",
-     "photos": 4
-    },
-    {
-     "id": "kids-tue-06",
-     "title": "생각 근육을 키우다 두 번째, 미로",
-     "date": "2026.10.13",
-     "file": "kids-tue-06.json",
+     "title": "사랑을 채우다, 파이널 채운 것을 건네는 마음",
+     "date": "2026.09.20",
+     "file": "kids-tue-04.json",
      "photos": 7
     },
     {
+     "id": "kids-tue-05",
+     "title": "가을을 디자인하다 네 번째, 그림자",
+     "date": "2026.09.22",
+     "file": "kids-tue-05.json"
+    },
+    {
+     "id": "kids-tue-06",
+     "title": "생각 근육을 키우다 첫 번째, 집",
+     "date": "2026.10.06",
+     "file": "kids-tue-06.json",
+     "photos": 4
+    },
+    {
      "id": "kids-tue-07",
-     "title": "생각 근육을 키우다 세 번째, 캐릭터",
-     "date": "2026.10.20",
+     "title": "생각 근육을 키우다 두 번째, 미로",
+     "date": "2026.10.13",
      "file": "kids-tue-07.json",
-     "photos": 11
+     "photos": 7
     },
     {
      "id": "kids-tue-08",
-     "title": "생각 근육을 키우다 네 번째, 캔버스",
-     "date": "2026.10.27",
+     "title": "생각 근육을 키우다 세 번째, 캐릭터",
+     "date": "2026.10.20",
      "file": "kids-tue-08.json",
-     "photos": 9
-    },
-    {
-     "id": "kids-tue-09",
-     "title": "패턴디자인 나만의 패턴을 타일 위에",
-     "date": "2026.11.03",
-     "file": "kids-tue-09.json",
-     "photos": 10
-    },
-    {
-     "id": "kids-tue-10",
-     "title": "나만의 빼빼로 맛있는 것도 디자인이 된다",
-     "date": "2026.11.10",
-     "file": "kids-tue-10.json",
      "photos": 11
     },
     {
+     "id": "kids-tue-09",
+     "title": "생각 근육을 키우다 네 번째, 캔버스",
+     "date": "2026.10.27",
+     "file": "kids-tue-09.json",
+     "photos": 9
+    },
+    {
+     "id": "kids-tue-10",
+     "title": "패턴디자인 나만의 패턴을 타일 위에",
+     "date": "2026.11.03",
+     "file": "kids-tue-10.json",
+     "photos": 10
+    },
+    {
      "id": "kids-tue-11",
-     "title": "나만의 오너먼트 동그라미에서 시작한 각자의 모양",
-     "date": "2026.11.17",
+     "title": "나만의 빼빼로 맛있는 것도 디자인이 된다",
+     "date": "2026.11.10",
      "file": "kids-tue-11.json",
      "photos": 11
     },
     {
      "id": "kids-tue-12",
-     "title": "손가락에 사랑을 채우다 나만의 이야기 퍼펫",
-     "date": "2026.12.08",
+     "title": "나만의 오너먼트 동그라미에서 시작한 각자의 모양",
+     "date": "2026.11.17",
      "file": "kids-tue-12.json",
-     "photos": 12
+     "photos": 11
     },
     {
      "id": "kids-tue-13",
+     "title": "손가락에 사랑을 채우다 나만의 이야기 퍼펫",
+     "date": "2026.12.08",
+     "file": "kids-tue-13.json",
+     "photos": 12
+    },
+    {
+     "id": "kids-tue-14",
      "title": "반짝이는 크리스마스 카드 나만의 속도로 완성한 한 장",
      "date": "2026.12.15",
-     "file": "kids-tue-13.json",
+     "file": "kids-tue-14.json",
      "photos": 10
     }
    ]
