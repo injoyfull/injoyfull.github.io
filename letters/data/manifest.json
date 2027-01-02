@@ -106,7 +106,11 @@
      "file": "kids-thu-11.json",
      "photos": 9
     }
-   ]
+   ],
+   "drive": {
+    "iv": "2FKGl3FRVRMEkkwB",
+    "ct": "KdQATnfsTgPNFu2hZ1bv9rloW3EKQYzfHvR6WEDWbMxofa1vO25/aaCwSHNENibWEiDAQ/cFV+K6LFsfEZ/DzDmD0vlatzNDYd245fr88VMfx6pQpENpafISHFe23Inm8yPZyw=="
+   }
   },
   {
    "id": "kids-tue",
@@ -215,7 +219,11 @@
      "file": "kids-tue-14.json",
      "photos": 9
     }
-   ]
+   ],
+   "drive": {
+    "iv": "cVEclouhpX5Kol0m",
+    "ct": "dPkN0SVKbPMOj6fl76OhwlEBTy+iCfnFrYpMhOPU1VSaYOI6P6nAw+z6E96XMcmdKg2tvjt2rmzka7hXaWcgN+cxh3Gt7VuzNcuDfqonRqUJ3v4gH/7M8zPQUnwwaDgeQguMkg=="
+   }
   }
  ]
 }
