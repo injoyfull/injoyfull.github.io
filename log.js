@@ -6,7 +6,7 @@
   var CODE = 'injoyfull';   // GoatCounter 가입 때 정한 주소 이름 (예: 이름.goatcounter.com → '이름')
 
   var PAGES = {
-    '/': '홈', '/fall/': '프로그램', '/club/': '창작클럽', '/about/': '소개', '/hanna/': '한나',
+    '/': '홈', '/program/': '프로그램', '/club/': '창작클럽', '/about/': '소개', '/hanna/': '한나',
     '/menu/': '행복맛집', '/test/': '감각스위치', '/for-business/': '기업워크숍',
     '/notes/molip/': '글-몰입', '/notes/first-day/': '글-첫날', '/notes/why/': '글-왜',
     '/en/': 'EN 홈', '/en/programs/': 'EN 프로그램', '/en/club/': 'EN 창작클럽',

@@ -645,7 +645,7 @@ p, li, .host__d, .why p, .quiz__sub, .quiz__more, .steps__note, .meet__note, .wc
   content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
   margin-right: 0.38rem; vertical-align: 0.12em; background: rgba(43,42,38,0.18);
 }
-.top__link[href="/fall/"]::before,  .foot__links a[href="/fall/"]::before  { background: #E9612B; }  /* 가을 프로그램 — 주황 */
+.top__link[href="/program/"]::before,  .foot__links a[href="/program/"]::before  { background: #E9612B; }  /* 가을 프로그램 — 주황 */
 .top__link[href="/club/"]::before,  .foot__links a[href="/club/"]::before  { background: #4E9084; }  /* 어른들 — 청록 */
 .top__link[href="/about/"]::before, .foot__links a[href="/about/"]::before { background: #0066B3; }  /* 소개 — 인조이풀 블루 */
 .top__link[href="/menu/"]::before,  .foot__links a[href="/menu/"]::before  { background: #F2C94C; }  /* 행복상자 — 노랑 */
@@ -853,7 +853,7 @@ body .meet__note, body .foot__copy { color: var(--ink-soft); }
 }
 .foot__tag, .host__pre, .member-key a b, .lt__invite b { color: #C8302A; }   /* 가을 주황 글씨 → 크리스마스 빨강 */
 .btn--coral, .sticker--coral { background: #D93A2E; }
-.top__link[href="/fall/"]::before,  .foot__links a[href="/fall/"]::before  { background: #E2483A; }  /* 12월 프로그램 — 빨강 */
+.top__link[href="/program/"]::before,  .foot__links a[href="/program/"]::before  { background: #E2483A; }  /* 12월 프로그램 — 빨강 */
 .top__link[href="/club/"]::before,  .foot__links a[href="/club/"]::before  { background: #536D2B; }  /* 어른들 — 초록 */
 .top__link[href="/about/"]::before, .foot__links a[href="/about/"]::before { background: #1A59AA; }  /* 소개 — 오너먼트 파랑 */
 .top__link[href="/menu/"]::before,  .foot__links a[href="/menu/"]::before  { background: #FDD05F; }  /* 행복맛집 — 트리 노랑 */
